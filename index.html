@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>汕头 3 天美食特种兵手账 · 12.25–12.27</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-soft: #f4ede2;
+      --ink: #1f2328;
+      --muted: #665e55;
+      --line: #e7ddd0;
+      --accent: #c84b31;
+      --accent-soft: #fdf0ec;
+      --green: #246a47;
+      --green-soft: #eaf5ef;
+      --amber: #ad620a;
+      --amber-soft: #fef4e6;
+      --red: #b42318;
+      --red-soft: #fdecec;
+      --purple: #6b3fa0;
+      --purple-soft: #f3ecfb;
+      --amap: #1677ff;
+      --amap-soft: #edf5ff;
+      --dp: #ff5a1f;
+      --dp-soft: #fff1eb;
+      --shadow: 0 6px 20px rgba(45, 30, 15, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #271b16 0%, #4b2419 52%, #9a3822 100%);
+      color: #fffaf5;
+      padding: 26px 0 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 18%, rgba(255, 206, 150, 0.2), transparent 46%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 4.6vw, 30px);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 248, 240, 0.85);
+    }
+
+    .progress-box {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-width: 175px;
+      backdrop-filter: blur(6px);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: rgba(255, 248, 240, 0.92);
+    }
+
+    .progress-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffd28a, #ff8a5b);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Info Strip */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .weather-pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+
+    .weather-pill strong {
+      display: block;
+      font-size: 13px;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .weather-pill span {
+      color: rgba(255, 245, 235, 0.85);
+      display: block;
+    }
+
+    .quick-base {
+      margin-top: 12px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quick-base-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1f2328;
+      cursor: pointer;
+      border: none;
+    }
+
+    .mini-pill-btn:hover { background: #fff; }
+
+    /* Sticky Tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      max-width: 960px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(200, 75, 49, 0.28);
+    }
+
+    /* Main Content */
+    .panel { display: none; padding-top: 18px; }
+    .panel.active { display: block; }
+
+    .day-banner {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .day-banner h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .day-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Timeline Block */
+    .slot {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .slot-time {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slot-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .slot-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 12px;
+      background: var(--surface-soft);
+      padding: 8px 11px;
+      border-radius: 10px;
+    }
+
+    /* Plan Switcher */
+    .plan-switcher {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .plan-tab {
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .plan-tab:hover { border-color: #d0bfa9; }
+
+    .plan-tab.active {
+      background: #241d19;
+      border-color: #241d19;
+      color: #fff;
+    }
+
+    .plan-content { display: none; }
+    .plan-content.active { display: block; }
+
+    .plan-summary {
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #fff9f2;
+      border: 1px solid #f2dcc0;
+      color: #5c3a14;
+    }
+
+    /* Place Cards */
+    .place-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .place-card {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px 13px;
+      background: #fffdfb;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .place-card.checked {
+      background: #f5faf7;
+      border-color: #b7dcc6;
+    }
+
+    .place-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .check-btn {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 2px solid #c9bba9;
+      background: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .place-card.checked .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .place-body { flex: 1; min-width: 0; }
+
+    .place-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .place-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .place-card.checked .place-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .tag-rec { background: var(--green-soft); color: var(--green); }
+    .tag-warn { background: var(--amber-soft); color: var(--amber); }
+    .tag-avoid { background: var(--red-soft); color: var(--red); }
+    .tag-sight { background: #e8f1fb; color: #1956a8; }
+    .tag-fix { background: var(--purple-soft); color: var(--purple); }
+
+    .place-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .hours-alert {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .place-desc {
+      font-size: 13px;
+      color: #36322e;
+      margin: 0 0 9px;
+    }
+
+    .place-warn {
+      font-size: 12.5px;
+      color: #8f2d14;
+      background: #fff3ee;
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin: 0 0 9px;
+    }
+
+    .place-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn-link:active { transform: scale(0.97); }
+    .btn-amap { background: var(--amap-soft); color: var(--amap); border-color: #c8e0ff; }
+    .btn-dp { background: var(--dp-soft); color: var(--dp); border-color: #ffd5c5; }
+    .btn-copy { background: var(--surface-soft); color: #4d453d; border-color: var(--line); }
+    .btn-tel { background: var(--green-soft); color: var(--green); border-color: #c3e4d1; }
+
+    /* Audit / Filter Section */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--ink);
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); background: #fff; }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .chip-row:last-child { margin-bottom: 0; }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    /* Cheat Sheet */
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .cheat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .cheat-card h3 {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+
+    .cheat-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #34302b;
+    }
+
+    .cheat-list li { margin-bottom: 7px; }
+    .cheat-list li:last-child { margin-bottom: 0; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(25, 22, 20, 0.92);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 26px;
+      padding: 0 16px;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .info-grid { grid-template-columns: 1fr; gap: 7px; }
+      .weather-pill { display: flex; justify-content: space-between; align-items: center; }
+      .weather-pill strong { margin-bottom: 0; }
+      .slot { padding: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="hero-badge">北京 — 揭阳潮汕 · 2026.12.25 周五 — 12.27 周日</div>
+          <h1>汕头 3 天美食特种兵手账</h1>
+          <p class="hero-sub">Day 1 两人锁死头号王牌 · Day 2–3 四人自驾 Plan A/B/C 随心切 · 一键跳高德 &amp; 大众点评</p>
+        </div>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>打卡进度</span>
+            <strong id="progressText">0 / 0</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="weather-pill">
+          <strong>周五 12/25（2人自由行）</strong>
+          <span>小雨转多云 · 12~21℃ · 北风3~4级</span>
+        </div>
+        <div class="weather-pill">
+          <strong>周六 12/26（4人自驾）</strong>
+          <span>多云降温 · 7~17℃ · 东北风4~5级</span>
+        </div>
+        <div class="weather-pill">
+          <strong>周日 12/27（17:00返京）</strong>
+          <span>多云转晴 · 8~14℃ · 东北风3~4级</span>
+        </div>
+      </div>
+
+      <div class="quick-base">
+        <div>
+          <strong>大本营：</strong>汕头龙湖宾馆（大北山路2号 · 免费停车）｜<strong>航班：</strong>周五 06:55–10:00 落 / 周日 17:00 起飞
+        </div>
+        <div class="quick-base-links" id="baseLinks"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap">
+    <div class="tabs" id="mainTabs">
+      <button class="tab-btn active" data-tab="day1">Day 1 周五（2人锁死）</button>
+      <button class="tab-btn" data-tab="day2">Day 2 周六（4人自驾）</button>
+      <button class="tab-btn" data-tab="day3">Day 3 周日（返程收官）</button>
+      <button class="tab-btn" data-tab="audit">31店全网红黑榜</button>
+      <button class="tab-btn" data-tab="tips">防跑空 &amp; 避坑速查</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- DAY 1 -->
+    <section class="panel active" id="panel-day1"></section>
+
+    <!-- DAY 2 -->
+    <section class="panel" id="panel-day2"></section>
+
+    <!-- DAY 3 -->
+    <section class="panel" id="panel-day3"></section>
+
+    <!-- 31 SPOTS AUDIT -->
+    <section class="panel" id="panel-audit">
+      <div class="filter-bar">
+        <input type="search" id="auditSearch" class="search-input" placeholder="搜店名、品类、地址或避雷关键词（如：杏花、肠粉、橄榄、鱼露）…" />
+        <div class="chip-row" id="statusChips">
+          <button class="chip active" data-status="all">全部 31 家</button>
+          <button class="chip" data-status="rec">推荐 / 稳</button>
+          <button class="chip" data-status="warn">有条件 / 注意时段</button>
+          <button class="chip" data-status="avoid">避雷 / 慎选</button>
+          <button class="chip" data-status="fix">纠偏 / 核实</button>
+        </div>
+        <div class="chip-row" id="catChips">
+          <button class="chip active" data-cat="all">全品类</button>
+          <button class="chip" data-cat="牛肉火锅">牛肉火锅</button>
+          <button class="chip" data-cat="正餐">正餐</button>
+          <button class="chip" data-cat="早餐">早餐</button>
+          <button class="chip" data-cat="饮品">饮品</button>
+          <button class="chip" data-cat="小吃">小吃</button>
+        </div>
+      </div>
+      <div id="auditCount" style="font-size:12.5px;color:var(--muted);margin:0 0 10px 4px;"></div>
+      <div class="place-list" id="auditList"></div>
+    </section>
+
+    <!-- TIPS -->
+    <section class="panel" id="panel-tips">
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h3>最易跑空的营业时间红线</h3>
+          <ul class="cheat-list">
+            <li><strong>海记猪血汤</strong>：<code>06:30–13:30</code> 只做早午市，晚上基本不开！最稳是周六/日早直接点外卖回酒店自己喝。</li>
+            <li><strong>雷氏饼食</strong>：<code>10:00–13:00</code>、<code>15:00–18:00</code>，中午午休且傍晚 6 点就收摊。</li>
+            <li><strong>梅园肠粉</strong>：<code>07:00–19:00</code> 只做白天。</li>
+            <li><strong>老牌福记豆浆</strong>：两店错峰——菊园店 <code>21:00–10:00</code>（夜宵/早）、椰园店 <code>10:00–20:30</code>（白天）。</li>
+            <li><strong>纪德来甜汤</strong>：<code>14:30–次日01:00</code>，刚开门去排队最短，不能小程序提前下单。</li>
+            <li><strong>品福记三角粿</strong>：居民楼小店，一锅只出 4 个且常被微信大单包锅，去前打 <code>13556373606</code>。</li>
+          </ul>
+        </div>
+
+        <div class="cheat-card">
+          <h3>线上取号 &amp; 返程硬闹钟</h3>
+          <ul class="cheat-list">
+            <li><strong>周五 10:00 落地即看</strong>：立刻搜「杏花吴记」公众号/美团看小桌排队，超过 1.5 小时果断转战离酒店 10 分钟的「贵宾牛」。</li>
+            <li><strong>吃围炉夜话当天 16:30</strong>：务必提前在手机上取号，周末晚高峰现场直接排 2~3 小时。</li>
+            <li><strong>周五 17:10 广场轮渡</strong>：12 月底日落约 17:30，提前上船看内海湾橘子海，普通渡轮 1 元/趟、约 20 分钟一班。</li>
+            <li><strong>周六若去南澳岛</strong>：最晚 <code>15:45</code> 出岛，避开跨海大桥周末晚高峰堵车。</li>
+            <li><strong>周日 14:15 死线出发</strong>：17:00 航班须 15:15 前到揭阳潮汕机场，龙湖区走高速约 50~60 分钟。</li>
+          </ul>
+        </div>
+
+        <div class="cheat-card">
+          <h3>饮食禁忌 &amp; 控胃保命法则</h3>
+          <ul class="cheat-list">
+            <li><strong>橄榄美式 vs 牛肉</strong>：Cafe on warm 菜单明示，潮汕橄榄油柑美式<strong>前后 2 小时勿吃牛肉</strong>（易肠胃不适），已帮你安排在距牛肉 ≥6 小时处。</li>
+            <li><strong>严格分食制</strong>：2 人永远只点 1 份，4 人点 1~2 份！老妈宫粽球、反沙芋头、共和老洪的水粿都极顶饱。</li>
+            <li><strong>点单防雷口诀</strong>：纪德来避雷咸蛋黄/芋泥/黑芝麻冰；老牌福记避雷包子/姜薯雪糕；傻脑蚝烙鱼露巨咸少蘸；忠记牛肉别点丸子；阿群甘草水果先问价少夹。</li>
+            <li><strong>生腌提醒</strong>：若周六晚朋友想吃生腌，肠胃敏感者浅尝即止，避雷性价比低且常有冰碴差评的瑞娇嫲嫲。</li>
+          </ul>
+        </div>
+
+        <div class="cheat-card">
+          <h3>交通、停车 &amp; 伴手礼攻略</h3>
+          <ul class="cheat-list">
+            <li><strong>揭阳机场打车</strong>：到达厅 4 号门外分市排队，去汕头认准 <strong>粤D 汕头号牌出租车（要求打表）</strong>，别坐无资质蓝牌车，100~130 元。</li>
+            <li><strong>酒店定位提醒</strong>：有住客反馈龙湖宾馆前台代定位偶尔定歪，打车务必自己搜准店名。</li>
+            <li><strong>停车铁律</strong>：龙湖宾馆自带免费停车场；<strong>龙眼南路与小公园千万别开车硬挤</strong>（电单车极多无车位），改打车或骑共享电单车；去贵宾牛、妈屿岛、潮博馆、东海岸、龙北市场、机场再开车！</li>
+            <li><strong>伴手礼不占行李</strong>：周日上午去「龙北南兴丸店」现场免费试吃，挑好手打牛肉丸/墨鱼丸直接顺丰冷链寄回北京。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      打卡记录与 Plan A/B/C 选择自动保存在本机浏览器中 · 手机端点击高德/点评可直跳或唤起 App
+      <button class="reset-btn" id="resetBtn">重置打卡</button>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---------- Link Builders ----------
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+    function amapUrl(keyword, city = "汕头市") {
+      return `https://uri.amap.com/search?keyword=${encodeURIComponent(keyword)}&city=${encodeURIComponent(city)}&view=map&src=shantou_trip&callnative=1`;
+    }
+
+    function dianpingUrl(keyword, cityId = 207) {
+      if (isMobile) {
+        return `https://m.dianping.com/shoplist/${cityId}/search?from=m_search&keyword=${encodeURIComponent(keyword)}`;
+      }
+      return `https://www.dianping.com/search/keyword/${cityId}/0_${encodeURIComponent(keyword)}`;
+    }
+
+    // ---------- Master Places Dictionary ----------
+    const PLACES = {
+      hotel: {
+        id: "hotel", name: "汕头龙湖宾馆(龙眼南路美食街万象城店)", amapKey: "汕头龙湖宾馆", dpKey: "汕头龙湖宾馆",
+        address: "龙湖区大北山路2号（龙湖区政府旁）", hours: "24小时 · 免费停车场",
+        badge: "sight", badgeText: "大本营",
+        desc: "距万象城1.3km、龙眼南路1.6km、小公园5.7km；周六朋友开车汇合可免费停酒店。"
+      },
+      airport: {
+        id: "airport", name: "揭阳潮汕国际机场", amapKey: "揭阳潮汕国际机场", dpKey: "揭阳潮汕国际机场", city: "揭阳市",
+        address: "揭阳市空港经济区（距酒店约38km / 45-55分钟）", hours: "周五10:00落地 / 周日17:00起飞",
+        badge: "sight", badgeText: "交通枢纽",
+        desc: "到达厅4号门外认准粤D汕头出租车打表（100-130元）或网约车直达酒店。"
+      },
+      xinghua: {
+        id: "xinghua", name: "杏花吴记牛肉火锅", amapKey: "杏花吴记牛肉火锅 杏花西路", dpKey: "杏花吴记牛肉火锅",
+        cat: "牛肉火锅", status: "warn", badge: "warn", badgeText: "顶流·须抢号",
+        address: "金平区杏花西路16号（近小公园）", hours: "09:30–21:30",
+        desc: "屠宰场直送鲜度硬核、必吃榜常客，吊龙/匙仁/雪花/非遗手打牛丸扎实；离小公园打车仅8分钟。",
+        warn: "避雷：周末常排2–4小时、人均100+偏高、雪花上午易售罄。仅建议周五10:00落地立刻线上取号，排超1.5小时果断换贵宾牛！"
+      },
+      guibin: {
+        id: "guibin", name: "贵宾牛·潮汕牛肉火锅(珠池总店)", amapKey: "贵宾牛潮汕牛肉火锅 珠池总店", dpKey: "贵宾牛潮汕牛肉火锅",
+        cat: "牛肉火锅", status: "rec", badge: "rec", badgeText: "牛肉锅首选",
+        address: "龙湖区珠池路华兴园2幢9号（另珠池路61号旗舰店）", hours: "09:00–次日01:30",
+        desc: "评分4.7，当日现宰吊龙/匙仁/五花趾/胸口油/手打丸全部在线，离龙湖宾馆仅10分钟车程、停车友好、少排队！",
+        warn: "注意：五花趾/脖仁等稀有部位晚去易售罄，路边注意别违停。"
+      },
+      jiachang: {
+        id: "jiachang", name: "家常牛肉(丹霞西街店)", amapKey: "家常牛肉 丹霞西街店", dpKey: "家常牛肉 丹霞",
+        cat: "正餐", status: "rec", badge: "rec", badgeText: "顺路推荐",
+        address: "龙湖区丹霞庄西区22幢（距酒店1.5km）", hours: "10:30–22:30",
+        desc: "招牌牛腩饭/双拼饭配软糯炸土豆，肉汁与沙茶酱很香，翻台效率高，正对面就是清清冬瓜茶总店。",
+        warn: "注意：网红涨过价，正常好吃但不值得排长队（排超30分钟可弃）；偶尔牛腩略老。"
+      },
+      xiongji: {
+        id: "xiongji", name: "雄记牛肉(梅园店)", amapKey: "雄记牛肉 梅园店 长平路", dpKey: "雄记牛肉 梅园",
+        cat: "正餐", status: "rec", badge: "rec", badgeText: "2026必吃榜",
+        address: "金平区长平路56号梅园23栋104号房", hours: "白天至晚间（建议去前点评核对）",
+        desc: "干炒牛肉粿条焦香油润、湿炒酱汁浓稠配脆芥兰，全网口碑双炸，人均约25元性价比极高！",
+        warn: "避雷：配汤和丸子较一般，专注点干炒+湿炒牛肉粿条即可。"
+      },
+      zhongji: {
+        id: "zhongji", name: "忠记牛肉(中山路店)", amapKey: "忠记牛肉 中山路", dpKey: "忠记牛肉 中山路",
+        cat: "正餐", status: "rec", badge: "rec", badgeText: "爆汁炸饺",
+        address: "金平区中山路327号 / 中山路中段", hours: "11:00–次日02:00",
+        desc: "现炸芹菜牛肉饺皮酥爆汁必点！湿炒牛肉粿条/米粉酱汁浓郁料很足，老城逛完超顺路。",
+        warn: "避雷：炸牛肉饺烫嘴且放冷会腻，务必趁热吃；丸子口感一般别点；2人合点1份主食免撑。"
+      },
+      awen: {
+        id: "awen", name: "阿文食店(练江路)", amapKey: "阿文食店 练江路 长江公寓", dpKey: "阿文食店",
+        cat: "正餐", status: "warn", badge: "warn", badgeText: "社区备选",
+        address: "龙湖区大南山路长江公寓南区8栋楼下（酒店旁）", hours: "社区小店，去前核对营业",
+        desc: "就在龙湖宾馆旁几百米，无明显差评的社区老档（汕头另有一家好评深夜档“阿文促肉粿条汤”）。",
+        warn: "提示：网评信息较少，同类湿炒已有雄记、忠记兜底，时间充裕再顺路补卡。"
+      },
+      haiji: {
+        id: "haiji", name: "海记猪血汤(凤园店)", amapKey: "海记猪血汤 凤园2栋", dpKey: "海记猪血汤",
+        cat: "正餐", status: "rec", badge: "warn", badgeText: "仅早午市·可外卖",
+        address: "金平区龙华街凤园2栋106号（距酒店1.5km）", hours: "06:30–13:30（只做上午！）", hoursAlert: true,
+        desc: "上过《早餐中国》，猪血软嫩无腥味，配粉肠/猪杂+自选西洋菜或真珠花菜，清甜暖胃，煎饺也不错。",
+        warn: "重要避雷：晚上不开不能当夜宵！门面不起眼难找，最推荐周六/日早直接美团点外卖回酒店自己喝。"
+      },
+      chaohaoji: {
+        id: "chaohaoji", name: "潮好记海鲜捞面（需核实）", amapKey: "蔡大胆 牛肉海鲜捞面 长平路", dpKey: "潮好记海鲜捞面",
+        cat: "正餐", status: "fix", badge: "fix", badgeText: "店名纠偏",
+        address: "汕头主城区查无知名同名店", hours: "请核对原收藏定位",
+        desc: "易与福平路「潮记海鲜火锅」或长平路73号「蔡大胆·牛肉海鲜捞面」记混。下方高德已指向口碑海鲜捞面参考。",
+        warn: "提示：出发前先翻一下你的原攻略截图，确认是否记错字或不在主城区。"
+      },
+      weilu: {
+        id: "weilu", name: "围炉夜话·潮汕卤水火锅", amapKey: "围炉夜话 潮汕卤水火锅 榕江路", dpKey: "围炉夜话 卤水火锅",
+        cat: "正餐", status: "rec", badge: "rec", badgeText: "卤水锅必吃",
+        address: "榕江路6号金冠商业中心D栋（有车位）/ 万象城F5", hours: "榕江店 11:00–次日07:00 · 万象城 11:00–21:30",
+        desc: "招牌卤水锅越煮越香！必点生鹅肠（烫卷即捞）、粉鹅肝（煮6-8分钟）、卤鹅掌（开锅就下）、竹签虾、豆腐鱼、粿条收尾。支持小锅，2人4人都适合。",
+        warn: "核心避雷：晚市排2–3小时，务必16:30提前手机线上取号！锅底偏油且年轻店员不太会教调蘸料，自调蒜泥白醋/熟豆酱。"
+      },
+      xiaowu: {
+        id: "xiaowu", name: "小吴肠粉", amapKey: "小吴肠粉 龙眼南路椰园", dpKey: "小吴肠粉",
+        cat: "早餐", status: "warn", badge: "warn", badgeText: "网红排长队",
+        address: "金平区龙眼南路椰园4幢101号", hours: "约 08:00–13:30，17:00–20:00（分段）",
+        desc: "皮极薄透亮、馅料足（牛肉/猪肉海鲜蛋+菜脯），酱汁偏甜口。",
+        warn: "避雷：极度网红常排1小时起步且偏贵，排队超20分钟果断换旁边梅园肠粉或大树肠粉！"
+      },
+      meiyuan: {
+        id: "meiyuan", name: "梅园肠粉", amapKey: "老梅园肠粉 长平路梅园6栋", dpKey: "梅园肠粉",
+        cat: "早餐", status: "rec", badge: "rec", badgeText: "老牌高性价比",
+        address: "金平区长平路梅园6幢1楼铺面", hours: "07:00–19:00（只做白天）", hoursAlert: true,
+        desc: "二十多年本地口碑老店，走纯肉少配菜路线，肉多扎实、不用像小吴那样排死人。",
+        warn: "注意：只做白天，晚上打烊别跑空。"
+      },
+      sanjiemei: {
+        id: "sanjiemei", name: "三姐妹肠粉", amapKey: "三姐妹肠粉 永平路28号", dpKey: "三姐妹肠粉",
+        cat: "早餐", status: "rec", badge: "rec", badgeText: "小公园旁24H",
+        address: "金平区永平路28号（近小公园）", hours: "24小时全天营业",
+        desc: "小公园老城区代表肠粉，前腿牛肉肠粉分量足、粉皮软糯，逛老城或周日晴天补拍时吃最顺路。",
+        warn: "提示：早高峰也需排队，但翻台快比小吴友好。"
+      },
+      luoji: {
+        id: "luoji", name: "罗记肠粉（需核实）", amapKey: "汕头 肠粉", dpKey: "罗记肠粉",
+        cat: "早餐", status: "fix", badge: "fix", badgeText: "城区查无",
+        address: "汕头城区无知名同名肠粉店（同名多在广深）", hours: "建议跳过或核实定位",
+        desc: "清单里已有小吴、梅园、三姐妹三家不同流派代表店，完全够吃。",
+        warn: "提示：如是某位博主私藏的巷口小摊，去前务必核对精确地址。"
+      },
+      fuji: {
+        id: "fuji", name: "老牌福记加浓豆浆", amapKey: "老牌福记加浓豆浆 龙眼南路", dpKey: "老牌福记加浓豆浆",
+        cat: "早餐", status: "rec", badge: "warn", badgeText: "两店错峰开",
+        address: "龙眼南路：菊园店（夜宵/早）& 椰园店（白天）", hours: "菊园 21:00–10:00 · 椰园 10:00–20:30", hoursAlert: true,
+        desc: "豆浆浓稠糊嘴豆香足！招牌「加浓豆浆+姜薯+鸡蛋/鹌鹑蛋（少糖）」与爆珠冰豆浆很地道。",
+        warn: "大避雷：包子像半成品难吃别点！姜薯雪糕底味发苦慎选！油条放久变硬；菊园老店在居民楼里晚上不太好找。"
+      },
+      laohong: {
+        id: "laohong", name: "共和老洪豆花草粿水粿", amapKey: "共和老洪豆花草粿水粿 共和路", dpKey: "共和老洪豆花草粿水粿",
+        cat: "早餐", status: "warn", badge: "warn", badgeText: "老城歇脚",
+        address: "金平区共和路联兴里14号", hours: "约 08:30/10:30–19:00/21:30",
+        desc: "老城区地道古早味，豆花软滑、草粿（仙草）草药味浓，逛小公园下午歇脚顺路。",
+        warn: "注意：豆花和草粿多是温热口，外地人可能吃不惯草药微苦味；水粿分量超大巨顶饱，多人分食！"
+      },
+      qingqing: {
+        id: "qingqing", name: "清清冬瓜茶(丹霞总店/龙眼店)", amapKey: "清清冬瓜茶 丹霞西区", dpKey: "清清冬瓜茶",
+        cat: "饮品", status: "warn", badge: "warn", badgeText: "解腻二选一",
+        address: "丹霞西区28栋（家常牛肉正对面）/ 小吴肠粉对面", hours: "白天至晚间",
+        desc: "古法现熬冬瓜茶+丰富小料，吃完家常牛肉饭或卤水锅顺手来一杯解腻极顺路。",
+        warn: "注意：部分食客觉得偏甜、不值得单占胃容量，2–4人合喝1–2杯即可。"
+      },
+      huji: {
+        id: "huji", name: "胡记冬瓜茶", amapKey: "胡记冬瓜茶 龙眼路菊园", dpKey: "胡记冬瓜茶",
+        cat: "饮品", status: "avoid", badge: "avoid", badgeText: "慎选·有差评",
+        address: "龙眼路菊园42栋 / 万象城店", hours: "白天至晚间（有热饮）",
+        desc: "龙眼南路热门冬瓜茶店，冬天有热饮可选。",
+        warn: "避雷：近期有多条真实差评吐槽（尤其万象城店）“一股糖浆味”，和清清冬瓜茶二选一即可，优先清清！"
+      },
+      chaocha: {
+        id: "chaocha", name: "一杯潮茶", amapKey: "一杯潮茶 汕头", dpKey: "一杯潮茶",
+        cat: "饮品", status: "warn", badge: "warn", badgeText: "拍照打卡",
+        address: "龙眼南路 / 小公园 / 万象城等多门店", hours: "约 10:00–22:30",
+        desc: "汕头版“茶颜悦色”，鸭屎香鲜奶茶/油柑茶+“汕头”主题杯套在小公园骑楼拍照非常出片。",
+        warn: "避雷：口味褒贬不一，主要买包装打卡——不排队可买，排队超15分钟果断放弃！"
+      },
+      cafeonwarm: {
+        id: "cafeonwarm", name: "Cafe on warm 小暖咖啡", amapKey: "Cafe on warm 龙眼店 长平路66号", dpKey: "Cafe on warm",
+        cat: "饮品", status: "rec", badge: "warn", badgeText: "必看牛肉禁忌",
+        address: "龙眼店(长平路66号) / 丹霞店(华山南路丹霞庄西区36号楼)", hours: "08:00–22:00",
+        desc: "汕头本土精品咖啡，招牌「潮汕橄榄油柑美式」（橄榄50%+油柑50%）前调微涩后调回甘，很有地方特色。",
+        warn: "硬核禁忌：菜单明示「前后2小时勿吃牛肉」（易肠胃不适），行程已刻意安排与牛肉间隔6小时以上！"
+      },
+      louxia: {
+        id: "louxia", name: "楼下鸡翅(腐乳炸鸡)", amapKey: "楼下鸡翅 龙眼南路", dpKey: "楼下鸡翅",
+        cat: "小吃", status: "avoid", badge: "avoid", badgeText: "口碑两极·慎排",
+        address: "金平区龙眼南路美食街", hours: "下午至深夜",
+        desc: "网红腐乳鸡翅、雪花鸡翅，人均10元出头。",
+        warn: "避雷：大量差评吐槽“腐乳味几乎吃不出、面皮太厚、放凉油腻难吃”。只建议不排队时买1对现炸趁热尝一口，排队直接走人！"
+      },
+      kajma: {
+        id: "kajma", name: "kajma炸鸡（在潮州！划掉）", amapKey: "KaJMa 潮州", dpKey: "kajma炸鸡", city: "潮州市",
+        cat: "小吃", status: "avoid", badge: "avoid", badgeText: "不在汕头",
+        address: "潮州市潮安/湘桥区潮枫路591号（不在汕头）", hours: "曾显示无堂食/暂停营业",
+        desc: "全网核实为潮州的韩式炸鸡店，不在汕头市区。",
+        warn: "直接避雷划掉！来汕头别跨市找韩式炸鸡，留肚子吃潮汕特色。"
+      },
+      pinfuji: {
+        id: "pinfuji", name: "品福记三角粿", amapKey: "品福记 环碧庄金珠园", dpKey: "品福记 三角粿",
+        cat: "小吃", status: "rec", badge: "rec", badgeText: "宝藏烟火小店", tel: "13556373606",
+        address: "龙湖区华山路29号环碧庄金珠园7幢103号（距酒店1.5km）", hours: "白天出摊，去前电话确认",
+        desc: "高德烟火小店上榜！4元一个现炸三角粿外皮焦脆、内馅超满（芝士紫薯等），老板娘一锅刚好出4个，简直天选4人局早餐！",
+        warn: "注意：藏在居民小区里，常有本地人微信预订几十个，务必提前电话确认避免白等。"
+      },
+      jidelai: {
+        id: "jidelai", name: "纪德来甜汤(刨冰/绵绵冰)", amapKey: "纪德来甜汤 金墩园21栋", dpKey: "纪德来甜汤",
+        cat: "小吃", status: "warn", badge: "warn", badgeText: "看红黑榜点单",
+        address: "金平区华山北路金墩园21栋110（距酒店1.5km）", hours: "14:30–次日01:00", hoursAlert: true,
+        desc: "汕头糖水一哥，新老店隔街相望。必点「十年陈老药桔牛奶冰」「盐焗开心果冰」，解腻清爽！14:30刚开门排队最短。",
+        warn: "大雷区：咸蛋黄牛奶冰（0分差评甜咸发腻）、古早芋头冰（芋泥极少奶味寡淡）、黑芝麻冰（香气淡）千万别点！无法线上点单，降温天多人分1碗。"
+      },
+      leishi: {
+        id: "leishi", name: "雷氏饼食(油粿/朥饺/春卷)", amapKey: "雷氏饼食 龙眼南路椰园7栋", dpKey: "雷氏饼食",
+        cat: "小吃", status: "rec", badge: "warn", badgeText: "午休·18点关",
+        address: "金平区龙眼南路椰园7栋", hours: "10:00–13:00，15:00–18:00", hoursAlert: true,
+        desc: "龙眼南路十年老字号，现炸油粿/朥饺/春卷外脆里糯、肉馅香浓，口碑非常稳！",
+        warn: "防跑空：13点午休、18点收摊！小公园安平路另有一家老店叫「雷记饼食」，别弄混。"
+      },
+      laomagong: {
+        id: "laomagong", name: "老妈宫粽球(小公园)", amapKey: "老妈宫粽球 新关街1号", dpKey: "老妈宫粽球",
+        cat: "小吃", status: "warn", badge: "warn", badgeText: "巨顶饱·分1个",
+        address: "金平区新关街1号（小公园核心区）", hours: "09:00–23:00",
+        desc: "百年老字号招牌双烹粽球（一半红豆沙甜馅、一半咸蛋黄五花肉干贝咸馅），店里酸菜猪肚汤、猪肠胀糯米口碑也挺好。",
+        warn: "避雷：个头极大超级顶饱，2–4人合买1个尝鲜足矣！部分食客吐槽老店服务偏冷硬，且北方人不一定习惯甜咸混搭。"
+      },
+      aqun: {
+        id: "aqun", name: "阿群甘草水果(原写“阿鲜”)", amapKey: "阿群甘草水果 龙眼南路65号", dpKey: "阿群甘草水果",
+        cat: "小吃", status: "fix", badge: "fix", badgeText: "纠偏·防刺客",
+        address: "金平区龙眼南路63-65号龙眼园南区", hours: "全天至深夜",
+        desc: "龙眼南路网红甘草水果实际店名为「阿群」（非阿鲜），青芒、芭乐、莲雾配酸梅粉解腻。",
+        warn: "避雷：龙眼南路甘草水果普遍称重刺客（随便夹就40–60元），阿群也有反馈偏甜偏贵。先问价、每种只夹2–3块，或点本地连锁「亚鸿甘草水果」外卖更实在。"
+      },
+      taojia: {
+        id: "taojia", name: "陶家功夫卤鹅", amapKey: "陶家功夫卤鹅 龙眼路67号", dpKey: "陶家功夫卤鹅",
+        cat: "小吃", status: "rec", badge: "rec", badgeText: "卤鹅首选",
+        address: "金平区龙眼路67号106、206号房", hours: "白天至晚间，卖完收工",
+        desc: "4.8高分老店，澄海狮头鹅现卤，双人卤鹅拼盘/卤鹅饭明码标价、性价比远胜春梅里，肉嫩卤香不踩宰客坑。",
+        warn: "注意：热门部位（粉肝/鹅翅）晚去会卖完，尽量傍晚或提前打包。"
+      },
+      fansha: {
+        id: "fansha", name: "龙眼南路反沙芋头(普宁反沙老店)", amapKey: "普宁反沙番薯芋头 龙眼南路", dpKey: "普宁反沙番薯芋头 龙眼",
+        cat: "小吃", status: "warn", badge: "warn", badgeText: "趁热少量分食",
+        address: "金平区龙眼南路菜场周边巷内老店", hours: "下午至深夜",
+        desc: "现炒挂糖霜外酥里沙，推荐点「芋头 + 紫薯 + 番薯」小份拼盘趁热吃。",
+        warn: "避雷：非常甜腻、放凉变硬咬不动、千万别点外卖！反沙咸蛋黄与油柑普遍差评慎选。"
+      },
+      chunmeili: {
+        id: "chunmeili", name: "春梅里卤鹅馆(中山路店)", amapKey: "春梅里卤鹅馆 中山路 黄岗路3号", dpKey: "春梅里卤鹅馆",
+        cat: "小吃", status: "avoid", badge: "avoid", badgeText: "溢价争议大",
+        address: "金平区黄岗路3号（近中山路）", hours: "08:30–20:30",
+        desc: "47年名气老店，装修有潮汕民俗感。",
+        warn: "避雷：近年差评集中在价格溢价偏高、偶发偏咸/鹅肉偏干、店员易诱导点大份（半只鹅+鹅头根本吃不完）、上午没鹅肠。建议直接吃龙眼路「陶家功夫卤鹅」！"
+      },
+      nanxing: {
+        id: "nanxing", name: "龙北南兴丸店(替换“永兴源”)", amapKey: "龙北南兴丸店 玫瑰园龙北市场", dpKey: "龙北南兴丸店",
+        cat: "小吃", status: "fix", badge: "fix", badgeText: "40年非遗·可邮寄",
+        address: "金平区玫瑰园龙北市场14幢1/14号", hours: "06:00–19:00",
+        desc: "原清单「永兴源丸店」城区无同名店，替换为40年非遗老字号「龙北南兴丸店」！60多种手工丸子免费试吃，有网红柠檬/香菜地雷大肉丸，可顺丰冷链直邮北京！",
+        warn: "贴士：周日上午开车去买手信最方便，完全不占飞机行李额。"
+      },
+      shanao: {
+        id: "shanao", name: "傻脑蚝烙", amapKey: "傻脑蚝烙 华坞路4号", dpKey: "傻脑蚝烙",
+        cat: "小吃", status: "rec", badge: "rec", badgeText: "超高性价比",
+        address: "金平区华坞路4号（老城片区）", hours: "10:00–20:30",
+        desc: "全汕头性价比超高的老牌蚝烙，小份10–15元就能吃，外壳酥脆、蚝仔肥嫩，炒糕粿蘸白糖也地道。",
+        warn: "避雷：环境简陋拥挤、本身偏油、桌上鱼露巨咸千万少蘸！必须堂食趁热吃。"
+      },
+      // Sightseeing spots
+      xiaogongyuan: {
+        id: "xiaogongyuan", name: "小公园开埠区 & 汕头旅社红墙", amapKey: "汕头小公园 中山纪念亭", dpKey: "汕头小公园",
+        address: "金平区升平路 / 安平路（免费全天）", hours: "全天 · 开埠馆/邮政总局 09:00–17:00",
+        badge: "sight", badgeText: "必拍地标",
+        desc: "南洋骑楼连廊（小雨正好遮雨！）：老妈宫戏台 → 中山纪念亭 → 南生百货 → 汕头旅社网红红墙 → 邮政总局旧址 → 开埠陈列馆。周五/六晚 19:00–21:00 有免费复古叮叮车。"
+      },
+      xidi: {
+        id: "xidi", name: "西堤公园 & 广场轮渡(1元日落)", amapKey: "汕头广场轮渡码头", dpKey: "广场轮渡",
+        address: "金平区西堤路 → 海滨路3号广场轮渡站", hours: "普通轮渡 06:30–20:00（约20分钟/班）",
+        badge: "sight", badgeText: "1元看日落",
+        desc: "16:45 逛西堤公园拍礐石大桥 → 17:10 坐 1 元普通轮渡（12月底日落约17:30），甲板吹海风看橘子海与蓝调夜景，直接坐下班船 1 元返回！"
+      },
+      mayudao: {
+        id: "mayudao", name: "妈屿岛", amapKey: "汕头妈屿岛游客中心", dpKey: "妈屿岛",
+        address: "龙湖区海湾大桥下（距酒店开车15–20分钟）", hours: "免费全天开放",
+        badge: "sight", badgeText: "近郊看海",
+        desc: "不去南澳岛的最佳海景替代！彩色渔村涂鸦墙、蓝白灯塔、海边栈道、海上书屋，逛1.5小时出片又不耽误回市区吃正餐。"
+      },
+      chaoboguan: {
+        id: "chaoboguan", name: "潮汕历史文化博览中心(潮博馆)", amapKey: "潮汕历史文化博览中心", dpKey: "潮汕历史文化博览中心",
+        address: "濠江区南滨路（距酒店开车15分钟）", hours: "09:00–17:00（免费，周一闭馆）",
+        badge: "sight", badgeText: "室内防风首选",
+        desc: "周六降温刮大风的最佳避风港！全室内看英歌舞、红头船与潮汕非遗大展，四楼露台俯瞰内海湾与礐石大桥，附近南滨公园/礐石风景区可顺路打卡。"
+      },
+      donghaian: {
+        id: "donghaian", name: "东海岸公园(汕头小镰仓)", amapKey: "汕头东海岸公园 1号停车场", dpKey: "东海岸公园",
+        address: "龙湖区东海岸大道（1号停车场免费）", hours: "免费全天开放",
+        badge: "sight", badgeText: "滨海日落",
+        desc: "超长滨海步道与彩虹堤坝，开车直达 1 号免费停车场，下午吹风散步消食看海岸线日落很惬意。"
+      },
+      nanao: {
+        id: "nanao", name: "南澳岛(晴天自驾Plan C)", amapKey: "南澳大桥 长山尾灯塔", dpKey: "南澳岛",
+        address: "汕头市南澳县（过桥费96元含往返 · 车程约1小时）", hours: "建议 08:30 上岛，15:45 前出岛避堵",
+        badge: "sight", badgeText: "晴天备选",
+        desc: "顺时针环岛：长山尾灯塔 → 钱澳湾灯塔 → 后宅镇简餐（如黄记海鲜沙嗲面）→ 三囱崖灯塔 → 青澳湾北回归线自然之门 → 走马埔彩虹海。",
+        warn: "避雷：海边拉客海鲜排档普遍溢价易踩雷；周六预报多云降温4-5级东北风，仅在突然放晴风小时建议上岛！"
+      }
+    };
+
+    // ---------- 3-Day Itinerary Data (with Plan A/B/C) ----------
+    const ITINERARY = {
+      day1: {
+        title: "Day 1 · 周五（12/25 · 2人自由行 · 100%听你的）",
+        summary: "策略：趁周五工作日人少，落地直奔牛肉火锅，下午骑楼遮小雨逛老城+1元轮渡日落，晚上把围炉夜话/忠记/纪德来等头号心愿直接锁死，后面两天零焦虑！",
+        slots: [
+          {
+            time: "10:00 – 11:15",
+            title: "落地揭阳机场 → 酒店放行李",
+            note: "10:00 飞机一落地立刻开手机看「杏花吴记」线上排队，决定午餐走 Plan A 还是 Plan B！机场 4 号门外坐粤D汕头出租车打表（100-130元，约50分钟）直达龙湖宾馆。",
+            places: ["airport", "hotel"]
+          },
+          {
+            time: "11:30 – 13:00",
+            title: "落地第一顿：潮汕牛肉火锅（锁死头号大菜）",
+            note: "2人点单公式：4盘鲜肉（吊龙+匙仁+五花趾/嫩肉+胸口油）+ 手打牛筋丸 + 青菜/粿条。清汤锅底消化极快，完全不腻！",
+            planKey: "d1_lunch",
+            plans: [
+              { id: "A", label: "Plan A · 杏花吴记（落地抢号版）", summary: "适用：10点落地取小桌号预计12点前能吃上。吃完打车去下午的小公园只要8分钟，极顺路！", places: ["xinghua"] },
+              { id: "B", label: "Plan B · 贵宾牛总店（省时首选）", summary: "适用：杏花吴记排超1.5小时。离龙湖宾馆仅10分钟车程，4.7高分免久等，午市稀有部位全在货！", places: ["guibin"] }
+            ]
+          },
+          {
+            time: "13:15 – 17:45",
+            title: "小公园老城骑楼 + 精选小吃 + 1元轮渡日落",
+            note: "全程老城顺走不回头（骑楼正好遮小雨）：拍照打卡 → 中途轻小吃2人分食垫肚子 → 16:45西堤公园 → 17:10坐1元轮渡看17:30日落！",
+            places: ["xiaogongyuan", "laomagong", "chaocha", "shanao", "laohong", "xidi"]
+          },
+          {
+            time: "18:00 – 20:00",
+            title: "晚餐三选一（可顺手解锁双火锅 + 橄榄美式！）",
+            note: "如果选 Plan A 晚上吃围炉夜话（不点牛肉），18:00 进店前刚好喝一杯 Cafe on warm 橄榄美式——距中午牛肉已过6.5小时，完美避开2小时禁忌！",
+            planKey: "d1_dinner",
+            plans: [
+              { id: "A", label: "Plan A · 围炉夜话 + 橄榄美式（双火锅锁死）", summary: "最不怕周六朋友改计划！16:30 提前线上取号，18:00 顺路喝橄榄美式，18:30 开吃卤水小锅（鹅肠/粉肝/鹅掌/竹签虾/豆腐鱼，不点牛肉）。", places: ["cafeonwarm", "weilu"] },
+              { id: "B", label: "Plan B · 忠记牛肉（老城炸饺湿炒）", summary: "不想一天连吃两顿火锅选这个！下轮渡打车8分钟直达中山路，吃现炸爆汁芹菜牛肉饺+湿炒牛肉粿（橄榄美式挪到周六早喝）。", places: ["zhongji"] },
+              { id: "C", label: "Plan C · 雄记牛肉（梅园必吃榜炒粿）", summary: "下轮渡直接回酒店片区，干炒+湿炒牛肉粿条双吃，吃完直接无缝步行逛龙眼南路夜市！（橄榄美式挪到周六早喝）", places: ["xiongji"] }
+            ]
+          },
+          {
+            time: "20:15 – 22:00",
+            title: "纪德来甜汤 + 龙眼南路夜景扫漏",
+            note: "全在龙湖宾馆 1.5km 圈内！按胃容量挑 2–3 样分食或打包回酒店（注意：海记猪血汤晚上不开、雷氏饼食18点关，留给周六/日白天）。",
+            places: ["jidelai", "taojia", "fansha", "aqun", "fuji", "louxia"]
+          }
+        ]
+      },
+      day2: {
+        title: "Day 2 · 周六（12/26 · 4人自驾局 · 降温7~17℃ 4~5级风）",
+        summary: "策略：早上先在酒店独享海记猪血汤外卖；9点朋友开车汇合后，按天气与大家兴致在 Plan A/B/C 中任选，把适合 4 人分享的菜和有车才方便的景点一网打尽！",
+        slots: [
+          {
+            time: "08:15 – 10:00",
+            title: "酒店独享海记外卖 + 4人汇合吃早餐",
+            note: "08:15 起床先给自己点一份「海记猪血汤」外卖送到酒店（06:30–13:30 只做上午，这样男朋友也不用勉强吃）；09:00 朋友开车汇合后顺路冲一锅刚好4个的「品福记三角粿」+ 肠粉！",
+            places: ["haiji", "pinfuji", "meiyuan", "xiaowu"]
+          },
+          {
+            time: "10:15 – 17:15",
+            title: "白天自驾游玩 + 午餐 + 下午小吃（按天气与朋友意愿三选一）",
+            note: "周六有冷空气降温且东北风4~5级，默认强推 Plan A（近海短逛+市区吃爽）或 Plan B（全室内防风）；仅当早上意外放晴无大风时切 Plan C 南澳岛。",
+            planKey: "d2_day",
+            plans: [
+              { id: "A", label: "Plan A · 妈屿岛看海 + 市区爽吃（推荐）", summary: "10:15 开车15分钟逛妈屿岛灯塔涂鸦 → 12:30 吃4人正餐（若周五没吃围炉夜话就此时冲，或吃雄记/家常牛肉/二刷贵宾牛）→ 15:00 买雷氏饼食油粿+东海岸公园看海落日。", places: ["mayudao", "weilu", "xiongji", "leishi", "donghaian"] },
+              { id: "B", label: "Plan B · 潮博馆室内防风 + 市区爽吃", summary: "海风太大怕冷首选！10:15 开车15分钟逛免费全室内的潮博馆看英歌舞/非遗大展 → 12:30 回市区4人聚餐（围炉夜话/贵宾牛/家常牛肉）→ 15:00 卡点买雷氏饼食+纪德来甜汤。", places: ["chaoboguan", "weilu", "jiachang", "leishi", "jidelai"] },
+              { id: "C", label: "Plan C · 若放晴无风 → 自驾南澳岛", summary: "08:30 提前出发过南澳大桥（过桥费96元含往返），顺时针环岛打卡灯塔与北回归线，15:45 前务必出岛避堵，17:15 回到市区吃晚饭！", places: ["nanao"] }
+            ]
+          },
+          {
+            time: "18:00 – 21:30",
+            title: "周六 4 人聚餐高光局",
+            note: "如果周五已吃齐双火锅，这顿完全可以放心交给朋友自由提议潮汕大排档/砂锅粥/生腌（避雷瑞娇嫲嫲），或者把心愿单里还没吃到的硬菜补齐！",
+            planKey: "d2_dinner",
+            plans: [
+              { id: "A", label: "Plan A · 4人围炉夜话卤水火锅", summary: "如果周五晚没吃围炉夜话，今晚 16:30 一定提前取号！4人局点满鹅肠、粉肝、鹅掌、竹签虾、豆腐鱼最过瘾，榕江店有车位。", places: ["weilu", "qingqing"] },
+              { id: "B", label: "Plan B · 中山路忠记 + 夜逛骑楼灯光", summary: "如果周五已吃双火锅，带朋友打卡忠记现炸爆汁牛肉饺+湿炒，周六 19:00–21:00 小公园还有免费复古叮叮车和骑楼灯光秀！", places: ["zhongji", "xiaogongyuan"] },
+              { id: "C", label: "Plan C · 贵宾牛二刷 / 配合朋友大排档", summary: "周六若从南澳岛刚出岛，直接开车回珠池路吃贵宾牛牛肉火锅，或配合朋友去珠江路/龙眼南路吃生腌砂锅粥。", places: ["guibin", "taojia"] }
+            ]
+          }
+        ]
+      },
+      day3: {
+        title: "Day 3 · 周日（12/27 · 4人自驾 · 放晴8~14℃ · 17:00航班）",
+        summary: "硬底线：最晚 14:15 从汕头市区开车去揭阳机场（15:15前到达值机）。上午放晴拍照+采购非遗手信顺丰寄回北京，中午在酒店1.5km内吃完告别神仙午饭直接上高速！",
+        slots: [
+          {
+            time: "09:00 – 11:30",
+            title: "退房装车 + 晴天补拍 / 伴手礼顺丰寄回家",
+            note: "退房后行李直接放朋友车后备箱！龙北南兴丸店支持免费试吃 + 现场顺丰冷链直邮北京，完全不占手提行李。",
+            planKey: "d3_am",
+            plans: [
+              { id: "A", label: "Plan A · 买非遗手信 + 轻松补漏（推荐）", summary: "早上补卡未吃的早餐（海记/小吴/梅园/品福记）→ 10:00 开车去龙北南兴丸店试吃寄丸子 → 顺路10:00-13:00窗口买雷氏饼食油粿。", places: ["nanxing", "leishi", "pinfuji", "cafeonwarm"] },
+              { id: "B", label: "Plan B · 放晴补拍阳光版小公园", summary: "周日放晴光线极好！开车停老城外围吃三姐妹肠粉，花40分钟补拍蓝天骑楼与汕头旅社红墙，10:45 返回龙北市场寄丸子。", places: ["sanjiemei", "xiaogongyuan", "nanxing"] }
+            ]
+          },
+          {
+            time: "11:30 – 13:50",
+            title: "告别封神午餐（全在龙湖核心区，吃完即上高速）",
+            note: "13:50 前收尾，确保 14:15 准点出发去揭阳机场！",
+            planKey: "d3_lunch",
+            plans: [
+              { id: "A", label: "Plan A · 家常牛肉饭 + 雄记干湿炒粿（王炸收官）", summary: "两家相距仅5分钟车程！先去家常牛肉4人分吃牛腩饭/双拼饭+炸土豆（正对面顺手买清清冬瓜茶），再转场雄记吃干炒+湿炒牛肉粿条封神收官！", places: ["jiachang", "qingqing", "xiongji"] },
+              { id: "B", label: "Plan B · 补吃牛肉火锅 / 卤水火锅", summary: "如果周六去了南澳岛导致缺了一顿火锅，11:30 准点吃贵宾牛（离高速近）或围炉夜话，13:45 准时收桌出发！", places: ["guibin", "weilu"] },
+              { id: "C", label: "Plan C · 酒店旁社区小店 / 龙眼南路最后扫尾", summary: "不想折腾就吃酒店旁的阿文食店，或龙眼南路最后补吃老牌福记椰园店（10:00开门）+ 陶家卤鹅真空打包。", places: ["awen", "fuji", "taojia"] }
+            ]
+          },
+          {
+            time: "14:15 – 17:00",
+            title: "准点出发 → 揭阳潮汕机场飞回北京",
+            note: "14:15 龙湖区发车走高速（约50-60分钟）→ 15:10 到达揭阳机场办理值机安检 → 17:00 满载而归！",
+            places: ["airport"]
+          }
+        ]
+      }
+    };
+
+    // Original 31-item order for Audit Tab
+    const AUDIT_IDS = [
+      "xinghua", "guibin",
+      "jiachang", "xiongji", "zhongji", "awen", "haiji", "chaohaoji", "weilu",
+      "xiaowu", "meiyuan", "sanjiemei", "luoji", "fuji", "laohong",
+      "qingqing", "huji", "chaocha", "cafeonwarm",
+      "louxia", "kajma", "pinfuji", "jidelai", "leishi", "laomagong", "aqun", "taojia", "fansha", "chunmeili", "nanxing", "shanao"
+    ];
+
+    // ---------- Persistent State ----------
+    const STORAGE_CHECK = "st_trip_checked_v1";
+    const STORAGE_PLANS = "st_trip_plans_v1";
+
+    let checkedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_CHECK) || "[]"));
+    let savedPlans = JSON.parse(localStorage.getItem(STORAGE_PLANS) || "{}");
+
+    function saveState() {
+      localStorage.setItem(STORAGE_CHECK, JSON.stringify([...checkedSet]));
+      localStorage.setItem(STORAGE_PLANS, JSON.stringify(savedPlans));
+      updateProgress();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`已复制：${text}`)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(`已复制：${text}`); } catch (e) { showToast("复制失败，请长按复制"); }
+      document.body.removeChild(ta);
+    }
+
+    // ---------- Inline SVG Icons ----------
+    const ICO = {
+      pin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      map: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>`,
+      star: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      copy: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      phone: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+      alert: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+    };
+
+    const NON_TRACKABLE = new Set(["hotel", "airport", "kajma", "chaohaoji", "luoji"]);
+
+    // ---------- Render Place Card ----------
+    function renderPlaceCard(placeId, showCategory = false) {
+      const p = PLACES[placeId];
+      if (!p) return "";
+      const trackable = !NON_TRACKABLE.has(p.id);
+      const isChecked = trackable && checkedSet.has(p.id);
+      const city = p.city || "汕头市";
+      const dpCity = p.city === "揭阳市" ? 222 : p.city === "潮州市" ? 216 : 207;
+      const badgeCls = `tag-${p.badge || "sight"}`;
+
+      return `
+        <article class="place-card ${isChecked ? "checked" : ""}" data-place-id="${p.id}">
+          <div class="place-top">
+            ${trackable ? `<button class="check-btn" type="button" aria-label="标记已打卡" data-toggle="${p.id}">✓</button>` : ""}
+            <div class="place-body">
+              <div class="place-title-row">
+                <span class="place-name">${p.name}</span>
+                <span class="tag ${badgeCls}">${p.badgeText}</span>
+                ${showCategory && p.cat ? `<span class="tag" style="background:#efe8de;color:#5c5349;">${p.cat}</span>` : ""}
+              </div>
+              <div class="place-meta">
+                <span>${ICO.pin}${p.address}</span>
+                <span class="${p.hoursAlert ? "hours-alert" : ""}">${ICO.clock}${p.hours}</span>
+              </div>
+              <p class="place-desc">${p.desc}</p>
+              ${p.warn ? `<div class="place-warn">${ICO.alert}${p.warn}</div>` : ""}
+              <div class="place-actions">
+                <a class="btn-link btn-amap" href="${amapUrl(p.amapKey, city)}" target="_blank" rel="noopener noreferrer">${ICO.map}高德地图</a>
+                <a class="btn-link btn-dp" href="${dianpingUrl(p.dpKey, dpCity)}" target="_blank" rel="noopener noreferrer">${ICO.star}大众点评</a>
+                <button class="btn-link btn-copy" type="button" data-copy="${p.amapKey}">${ICO.copy}复制店名</button>
+                ${p.tel ? `<a class="btn-link btn-tel" href="tel:${p.tel}">${ICO.phone}致电确认</a>` : ""}
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // ---------- Render Day Panels ----------
+    function renderDay(dayKey) {
+      const data = ITINERARY[dayKey];
+      const panel = document.getElementById(`panel-${dayKey}`);
+      let html = `
+        <div class="day-banner">
+          <h2>${data.title}</h2>
+          <p>${data.summary}</p>
+        </div>
+      `;
+
+      data.slots.forEach((slot) => {
+        html += `<section class="slot">
+          <div class="slot-head">
+            <span class="slot-time">${slot.time}</span>
+            <h3 class="slot-title">${slot.title}</h3>
+          </div>
+          ${slot.note ? `<div class="slot-note">${slot.note}</div>` : ""}
+        `;
+
+        if (slot.plans) {
+          const activePlan = savedPlans[slot.planKey] || slot.plans[0].id;
+          html += `<div class="plan-switcher" data-plan-key="${slot.planKey}">`;
+          slot.plans.forEach((pl) => {
+            html += `<button type="button" class="plan-tab ${pl.id === activePlan ? "active" : ""}" data-plan-id="${pl.id}">${pl.label}</button>`;
+          });
+          html += `</div>`;
+
+          slot.plans.forEach((pl) => {
+            html += `
+              <div class="plan-content ${pl.id === activePlan ? "active" : ""}" data-plan-box="${slot.planKey}" data-plan-id="${pl.id}">
+                <div class="plan-summary"><strong>方案说明：</strong>${pl.summary}</div>
+                <div class="place-list">${pl.places.map((id) => renderPlaceCard(id)).join("")}</div>
+              </div>
+            `;
+          });
+        } else {
+          html += `<div class="place-list">${slot.places.map((id) => renderPlaceCard(id)).join("")}</div>`;
+        }
+
+        html += `</section>`;
+      });
+
+      panel.innerHTML = html;
+    }
+
+    // ---------- Render Audit Tab ----------
+    let auditStatus = "all";
+    let auditCat = "all";
+    let auditQuery = "";
+
+    function renderAudit() {
+      const q = auditQuery.trim().toLowerCase();
+      const filtered = AUDIT_IDS.filter((id) => {
+        const p = PLACES[id];
+        if (auditStatus !== "all" && p.status !== auditStatus) return false;
+        if (auditCat !== "all" && p.cat !== auditCat) return false;
+        if (q) {
+          const hay = `${p.name} ${p.cat} ${p.address} ${p.desc} ${p.warn || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("auditCount").textContent = `当前显示 ${filtered.length} / ${AUDIT_IDS.length} 家（点击左侧方框可直接勾选已吃）`;
+      document.getElementById("auditList").innerHTML = filtered.length
+        ? filtered.map((id) => renderPlaceCard(id, true)).join("")
+        : `<div class="slot" style="text-align:center;color:var(--muted);">没有找到匹配的店铺，换个关键词试试～</div>`;
+    }
+
+    // ---------- Progress Counter ----------
+    function updateProgress() {
+      const trackableIds = Object.keys(PLACES).filter((id) => !NON_TRACKABLE.has(id));
+      const done = trackableIds.filter((id) => checkedSet.has(id)).length;
+      const total = trackableIds.length;
+      document.getElementById("progressText").textContent = `${done} / ${total} 个地点`;
+      document.getElementById("progressFill").style.width = `${Math.round((done / total) * 100)}%`;
+
+      document.querySelectorAll(".place-card").forEach((card) => {
+        const pid = card.getAttribute("data-place-id");
+        card.classList.toggle("checked", !NON_TRACKABLE.has(pid) && checkedSet.has(pid));
+      });
+    }
+
+    // ---------- Init Base Links ----------
+    document.getElementById("baseLinks").innerHTML = `
+      <a class="mini-pill-btn" href="${amapUrl("汕头龙湖宾馆 龙眼南路", "汕头市")}" target="_blank" rel="noopener noreferrer">${ICO.map}酒店高德导航</a>
+      <a class="mini-pill-btn" href="${amapUrl("揭阳潮汕国际机场", "揭阳市")}" target="_blank" rel="noopener noreferrer">${ICO.pin}机场高德导航</a>
+      <a class="mini-pill-btn" href="${dianpingUrl("杏花吴记牛肉火锅")}" target="_blank" rel="noopener noreferrer">${ICO.star}杏花吴记点评</a>
+    `;
+
+    // ---------- Render Initial ----------
+    renderDay("day1");
+    renderDay("day2");
+    renderDay("day3");
+    renderAudit();
+    updateProgress();
+
+    // ---------- Event Listeners ----------
+    document.getElementById("mainTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      const tab = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tab}`));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.body.addEventListener("click", (e) => {
+      const toggle = e.target.closest("[data-toggle]");
+      if (toggle) {
+        const id = toggle.dataset.toggle;
+        if (checkedSet.has(id)) {
+          checkedSet.delete(id);
+          showToast("已取消打卡");
+        } else {
+          checkedSet.add(id);
+          showToast(`打卡成功：${PLACES[id].name.split("(")[0]}`);
+        }
+        saveState();
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy);
+        return;
+      }
+
+      const planBtn = e.target.closest(".plan-tab");
+      if (planBtn) {
+        const wrap = planBtn.closest(".plan-switcher");
+        const key = wrap.dataset.planKey;
+        const pid = planBtn.dataset.planId;
+        savedPlans[key] = pid;
+        saveState();
+        wrap.querySelectorAll(".plan-tab").forEach((b) => b.classList.toggle("active", b === planBtn));
+        document.querySelectorAll(`[data-plan-box="${key}"]`).forEach((box) => {
+          box.classList.toggle("active", box.dataset.planId === pid);
+        });
+      }
+    });
+
+    document.getElementById("statusChips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      auditStatus = chip.dataset.status;
+      document.querySelectorAll("#statusChips .chip").forEach((c) => c.classList.toggle("active", c === chip));
+      renderAudit();
+    });
+
+    document.getElementById("catChips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      auditCat = chip.dataset.cat;
+      document.querySelectorAll("#catChips .chip").forEach((c) => c.classList.toggle("active", c === chip));
+      renderAudit();
+    });
+
+    document.getElementById("auditSearch").addEventListener("input", (e) => {
+      auditQuery = e.target.value;
+      renderAudit();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("确定清空所有已勾选的打卡记录吗？")) return;
+      checkedSet.clear();
+      saveState();
+      showToast("已重置全部打卡记录");
+    });
+  </script>
+</body>
+</html>
