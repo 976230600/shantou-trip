@@ -614,7 +614,7 @@
       <button class="tab-btn" data-tab="day2">Day 2 周六</button>
       <button class="tab-btn" data-tab="day3">Day 3 周日</button>
       <button class="tab-btn" data-tab="map">路线地图</button>
-      <button class="tab-btn" data-tab="audit">42店评分人均</button>
+      <button class="tab-btn" data-tab="audit">44店评分人均</button>
       <button class="tab-btn" data-tab="tips">必记红线</button>
     </div>
   </nav>
@@ -629,7 +629,7 @@
       <div class="cheat-card" style="padding:14px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
           <div>
-            <h3 style="margin:0;">汕头 3 天全览美食路线图（47 处全标注）</h3>
+            <h3 style="margin:0;">汕头 3 天全览美食路线图（49 处全标注）</h3>
             <div style="font-size:12px;color:var(--muted);margin-top:2px;">含市区主图 + 龙眼南路放大图 A + 揭阳卢记/机场/海岛全景图 B · 手机可点右上角打开原图长按保存</div>
           </div>
           <a href="./shantou_food_map.png" target="_blank" rel="noopener" class="btn btn-amap" style="flex:0 0 auto;padding:7px 14px;">查看高清原图 / 保存</a>
@@ -640,12 +640,12 @@
       </div>
     </section>
 
-    <!-- 42 SPOTS AUDIT -->
+    <!-- 44 SPOTS AUDIT -->
     <section class="panel" id="panel-audit">
       <div class="filter-bar">
         <input type="search" id="auditSearch" class="search-input" placeholder="搜店名、品类或关键词…" />
         <div class="chip-row" id="statusChips">
-          <button class="chip active" data-status="all">全部 42</button>
+          <button class="chip active" data-status="all">全部 44</button>
           <button class="chip" data-status="local">本地人推</button>
           <button class="chip" data-status="rec">推荐</button>
           <button class="chip" data-status="warn">注意时段/排队</button>
@@ -1040,6 +1040,20 @@
         desc: "揭阳必吃榜牛肉火锅，可点双拼肉（雪花/五花趾/胸口油）+湿炒粿+卤牛尾。",
         warn: "卡点：在机场西侧约20km，须 11:00 汕头出发 → 14:15–14:30 去机场（以实时路况为准）！"
       },
+      futai: {
+        id: "futai", name: "富太甘草梅汁水果", amapKey: "富太甘草梅汁水果 龙眼南路62号", dpKey: "富太甘草梅汁水果",
+        cat: "小吃", status: "rec", local: true, badge: "rec", badgeText: "甘草水果首选",
+        score: "点开查分", price: "约 ¥20/大盒", avgCost: 15,
+        address: "金平区龙眼南路62号（阿群正对面）", hours: "白天至晚间",
+        desc: "20元一大盒芭乐/莲雾/芒果/青提配酸甜梅汁，新鲜大碗性价比远超称重网红店。"
+      },
+      tiantianlai: {
+        id: "tiantianlai", name: "恬恬来芋头饼", amapKey: "恬恬来芋头饼 金新路71号", dpKey: "恬恬来芋头饼",
+        cat: "小吃", status: "rec", local: true, badge: "rec", badgeText: "菜市场宝藏", tel: "13715966657",
+        score: "点开查分", price: "约 ¥3–5/个", avgCost: 8,
+        address: "金平区金新路71号106房（平西社区卫生站东北/金新市场旁）", hours: "白天至下午放学时段",
+        desc: "现炸外酥里绵的纯芋泥/咸蛋黄芋头饼，居民区菜市场口碑小店，距龙眼南路步行约8分钟。"
+      },
       // Sightseeing
       xiaogongyuan: {
         id: "xiaogongyuan", name: "小公园开埠区 & 汕头旅社红墙", amapKey: "汕头小公园 中山纪念亭", dpKey: "汕头小公园",
@@ -1126,7 +1140,7 @@
             title: "甜品冰室（纪德来/乐果二选一）+ 龙眼南路夜宵",
             badge: "按胃口挑2–3样",
             meals: 0, snacks: 3, estCost: 55,
-            places: ["leguo", "jidelai", "taojia", "fansha", "aqun", "fuji", "louxia"]
+            places: ["leguo", "jidelai", "taojia", "fansha", "futai", "aqun", "fuji", "louxia"]
           }
         ]
       },
@@ -1140,7 +1154,7 @@
             title: "早餐：海记外卖 + 汇合吃肠粉/鱼丸/三角粿",
             badge: "1顿早餐（按喜好选）",
             meals: 1, snacks: 1, estCost: 45,
-            places: ["haiji", "pinfuji", "abiao", "meiyuan", "rongji", "xiaowu"]
+            places: ["haiji", "pinfuji", "abiao", "meiyuan", "rongji", "xiaowu", "tiantianlai"]
           },
           {
             time: "10:15",
@@ -1148,8 +1162,8 @@
             badge: "1顿午饭",
             planKey: "d2_day",
             plans: [
-              { id: "A", label: "Plan A · 妈屿岛 + 金鸿公路天天鲜 + 东海岸", meals: 1, snacks: 1, estCost: 102, places: ["mayudao", "tiantianxian", "leishi", "donghaian"] },
-              { id: "B", label: "Plan B · 潮博馆 + 家常/福合埕 + 乐果甜心", meals: 1, snacks: 2, estCost: 65, places: ["chaoboguan", "jiachang", "fuhecheng", "leishi", "leguo"] },
+              { id: "A", label: "Plan A · 妈屿岛 + 金鸿公路天天鲜 + 东海岸", meals: 1, snacks: 1, estCost: 102, places: ["mayudao", "tiantianxian", "leishi", "tiantianlai", "donghaian"] },
+              { id: "B", label: "Plan B · 潮博馆 + 家常/福合埕 + 乐果甜心", meals: 1, snacks: 2, estCost: 65, places: ["chaoboguan", "jiachang", "fuhecheng", "leishi", "tiantianlai", "leguo"] },
               { id: "C", label: "Plan C · 放晴自驾南澳岛 + 金鸿公路天天鲜", meals: 1, snacks: 0, estCost: 90, places: ["nanao", "tiantianxian"] }
             ]
           },
@@ -1208,7 +1222,7 @@
       "jiachang", "xiongji", "zhongji", "guiyuan", "rongji", "fuhecheng", "awen", "haiji", "chaohaoji", "weilu",
       "abiao", "xiaowu", "meiyuan", "sanjiemei", "luoji", "fuji", "laohong",
       "shierzcaomei", "qingqing", "huji", "chaocha", "cafeonwarm",
-      "leguo", "bazhen", "tangcong", "shierzjiliu", "louxia", "kajma", "pinfuji", "jidelai", "leishi", "laomagong", "aqun", "taojia", "fansha", "chunmeili", "nanxing", "shanao"
+      "leguo", "futai", "tiantianlai", "bazhen", "tangcong", "shierzjiliu", "louxia", "kajma", "pinfuji", "jidelai", "leishi", "laomagong", "aqun", "taojia", "fansha", "chunmeili", "nanxing", "shanao"
     ];
 
     const STORAGE_CHECK = "st_trip_checked_v1";
