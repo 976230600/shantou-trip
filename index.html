@@ -614,7 +614,7 @@
       <button class="tab-btn" data-tab="day2">Day 2 周六</button>
       <button class="tab-btn" data-tab="day3">Day 3 周日</button>
       <button class="tab-btn" data-tab="map">路线地图</button>
-      <button class="tab-btn" data-tab="audit">44店评分人均</button>
+      <button class="tab-btn" data-tab="audit">46店评分人均</button>
       <button class="tab-btn" data-tab="tips">必记红线</button>
     </div>
   </nav>
@@ -629,8 +629,8 @@
       <div class="cheat-card" style="padding:14px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
           <div>
-            <h3 style="margin:0;">汕头 3 天全览美食路线图（49 处全标注）</h3>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">含市区主图 + 龙眼南路放大图 A + 揭阳卢记/机场/海岛全景图 B · 手机可点右上角打开原图长按保存</div>
+            <h3 style="margin:0;">汕头 3 天全览美食路线图（52 处全标注）</h3>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">含市区主图 + 龙眼南路放大图 A + 潮汕全景图 B（陈慈黉/礐石/达濠/南澳/揭阳卢记）· 手机可打开原图保存</div>
           </div>
           <a href="./shantou_food_map.png" target="_blank" rel="noopener" class="btn btn-amap" style="flex:0 0 auto;padding:7px 14px;">查看高清原图 / 保存</a>
         </div>
@@ -640,12 +640,12 @@
       </div>
     </section>
 
-    <!-- 44 SPOTS AUDIT -->
+    <!-- 46 SPOTS AUDIT -->
     <section class="panel" id="panel-audit">
       <div class="filter-bar">
         <input type="search" id="auditSearch" class="search-input" placeholder="搜店名、品类或关键词…" />
         <div class="chip-row" id="statusChips">
-          <button class="chip active" data-status="all">全部 44</button>
+          <button class="chip active" data-status="all">全部 46</button>
           <button class="chip" data-status="local">本地人推</button>
           <button class="chip" data-status="rec">推荐</button>
           <button class="chip" data-status="warn">注意时段/排队</button>
@@ -1056,12 +1056,26 @@
         desc: "现炸外酥里绵的纯芋泥/咸蛋黄芋头饼，就在广场轮渡回龙眼南路中途，距龙眼步行约8分钟。",
         warn: "防跑空：建议 Day 1 17:45 下轮渡先顺路买（晚间易售罄），去前先致电 13715966657 确认！"
       },
+      fengji: {
+        id: "fengji", name: "丰记牛肉店(新溪店)", amapKey: "丰记牛肉店 金鸿公路十一合", dpKey: "丰记牛肉店 新溪",
+        cat: "牛肉火锅", status: "rec", local: true, badge: "rec", badgeText: "本地人推", tel: "075485763888",
+        score: "参考 4.5", price: "点评人均 ¥86", avgCost: 86,
+        address: "龙湖区新溪镇金鸿公路十一合村（中石化对面）", hours: "10:30–24:00",
+        desc: "金鸿公路本地口碑头牌，离屠宰场近，雪花/吊龙/手打生牛丸切片厚实划算，好停车。"
+      },
+      weiji: {
+        id: "weiji", name: "伟记牛肉(金鸿公路店)", amapKey: "伟记牛肉 金鸿公路十一合", dpKey: "伟记牛肉 金鸿公路",
+        cat: "牛肉火锅", status: "rec", local: true, badge: "rec", badgeText: "本地人推", tel: "13729231947",
+        score: "参考 4.0", price: "人均 ¥80", avgCost: 80,
+        address: "龙湖区金鸿公路十一合路段（康铂酒店旁）", hours: "09:00–19:00", hoursAlert: true,
+        desc: "新溪老牌大片现切牛肉，吊龙/匙柄/五花趾实惠地道，和天天鲜/丰记同路可随时平替。"
+      },
       // Sightseeing
       xiaogongyuan: {
         id: "xiaogongyuan", name: "小公园开埠区 & 汕头旅社红墙", amapKey: "汕头小公园 中山纪念亭", dpKey: "汕头小公园",
-        address: "金平区升平路/安平路", hours: "全天免费 · 场馆17:00闭",
+        address: "金平区升平路/安平路", hours: "全天免费 · 场馆17:00闭（周六19点免费叮叮车）",
         badge: "sight", badgeText: "景点",
-        desc: "南洋骑楼（小雨可遮挡）：老妈宫戏台 → 纪念亭 → 汕头旅社红墙 → 邮政总局。"
+        desc: "南洋骑楼（挡风遮雨）：老妈宫戏台 → 纪念亭 → 汕头旅社红墙 → 邮政总局，周六可带朋友逛。"
       },
       xidi: {
         id: "xidi", name: "西堤公园 & 1元广场轮渡", amapKey: "汕头广场轮渡码头", dpKey: "广场轮渡",
@@ -1075,11 +1089,29 @@
         badge: "sight", badgeText: "看海",
         desc: "彩色渔村、灯塔、海边栈道，逛1.5h轻松出片。"
       },
+      chencihong: {
+        id: "chencihong", name: "陈慈黉故居(岭南第一侨宅)", amapKey: "陈慈黉故居 澄海前美村", dpKey: "陈慈黉故居",
+        address: "澄海区隆都镇前美村（开车35分 · 免费停车）", hours: "08:30–17:30（16:30停入）· 门票¥56–58",
+        badge: "sight", badgeText: "防风人文首选",
+        desc: "506间中西合璧南洋大宅，庭院遮风比海边暖和、拍照绝美，往返刚好走金鸿公路吃牛肉火锅！"
+      },
       chaoboguan: {
         id: "chaoboguan", name: "潮汕历史文化博览中心(潮博馆)", amapKey: "潮汕历史文化博览中心", dpKey: "潮汕历史文化博览中心",
         address: "濠江区南滨路（开车15分）", hours: "09:00–17:00 免费",
         badge: "sight", badgeText: "室内防风",
         desc: "大风降温首选室内馆，4楼露台看内海湾与礐石大桥。"
+      },
+      queshi: {
+        id: "queshi", name: "礐石风景区(塔山索道)", amapKey: "礐石风景区 塔山索道", dpKey: "礐石风景名胜区",
+        address: "濠江区礐石大桥南（开车15分 · 潮博馆旁）", hours: "08:00–17:00 免费 · 索道单程¥25/往返¥40",
+        badge: "sight", badgeText: "山海缆车",
+        desc: "坐开放式缆车俯瞰内海湾与跨海大桥；若当天风太大可跳过缆车直接逛隔壁潮博馆。"
+      },
+      dahao: {
+        id: "dahao", name: "达濠古城 & 达濠渔港", amapKey: "达濠古城 濠江区", dpKey: "达濠古城",
+        address: "濠江区竹园东街（潮博馆向南开车10分）", hours: "全天免费 · 逛约1小时",
+        badge: "sight", badgeText: "袖珍古城",
+        desc: "全国最小清代古城+渔港漫步，顺路在古城旁吃碗现打达濠鱼丸面超地道。"
       },
       donghaian: {
         id: "donghaian", name: "东海岸公园(汕头小镰仓)", amapKey: "汕头东海岸公园 1号停车场", dpKey: "东海岸公园",
@@ -1119,9 +1151,9 @@
           {
             time: "13:15",
             title: "小公园骑楼 + 十二中/华坞顺路小吃 + 1元轮渡日落",
-            badge: "按胃口挑4–5样分食",
-            meals: 0, snacks: 5, estCost: 60,
-            places: ["xiaogongyuan", "laomagong", "tangcong", "shierzjiliu", "shierzcaomei", "chaocha", "shanao", "bazhen", "laohong", "xidi"]
+            badge: "2人挑3–4样（粽球/八珍可留给D2四人分）",
+            meals: 0, snacks: 4, estCost: 48,
+            places: ["xiaogongyuan", "tangcong", "shierzjiliu", "shierzcaomei", "chaocha", "shanao", "laohong", "laomagong", "bazhen", "xidi"]
           },
           {
             time: "17:45",
@@ -1144,9 +1176,9 @@
           {
             time: "20:15",
             title: "甜品冰室（纪德来/乐果二选一）+ 龙眼南路夜宵",
-            badge: "按胃口挑2–3样",
-            meals: 0, snacks: 3, estCost: 55,
-            places: ["leguo", "jidelai", "taojia", "fansha", "futai", "aqun", "fuji", "louxia"]
+            badge: "按胃口挑2–3样（反沙/卤鹅/富太D2也能吃）",
+            meals: 0, snacks: 3, estCost: 52,
+            places: ["leguo", "jidelai", "futai", "taojia", "fansha", "aqun", "fuji", "louxia"]
           }
         ]
       },
@@ -1158,20 +1190,40 @@
           {
             time: "08:15",
             title: "早餐：海记外卖 + 汇合吃肠粉/鱼丸/三角粿",
-            badge: "1顿早餐（若D1没吃上恬恬来可补）",
+            badge: "1顿早餐（D1没吃上恬恬来可补）",
             meals: 1, snacks: 1, estCost: 45,
             places: ["haiji", "pinfuji", "abiao", "meiyuan", "rongji", "xiaowu", "tiantianlai"]
           },
           {
-            time: "10:15",
-            title: "白天看海/室内 + 牛肉火锅午饭 + 下午小吃",
-            badge: "1顿牛肉火锅（全方案标配）",
-            planKey: "d2_day",
+            time: "10:00",
+            title: "白天去哪玩（4选1 · 按天气和朋友意愿切）",
+            badge: "玩完直接配下方顺路午饭",
+            planKey: "d2_play",
             plans: [
-              { id: "A", label: "Plan A · 妈屿岛 + 金鸿公路天天鲜 + 东海岸", meals: 1, snacks: 1, estCost: 102, places: ["mayudao", "tiantianxian", "leishi", "donghaian"] },
-              { id: "B", label: "Plan B · 潮博馆 + 贵宾牛总店 + 雷氏/乐果", meals: 1, snacks: 2, estCost: 131, places: ["chaoboguan", "guibin", "leishi", "leguo"] },
-              { id: "C", label: "Plan C · 放晴自驾南澳岛 + 金鸿公路天天鲜", meals: 1, snacks: 0, estCost: 90, places: ["nanao", "tiantianxian"] }
+              { id: "A", label: "Plan A · 妈屿岛 + 东海岸（看海轻松版）", meals: 0, snacks: 0, estCost: 0, places: ["mayudao", "donghaian"] },
+              { id: "B", label: "Plan B · 陈慈黉故居（防风侨宅 · 最推荐）", meals: 0, snacks: 0, estCost: 0, places: ["chencihong"] },
+              { id: "C", label: "Plan C · 潮博馆 + 礐石 / 达濠古城（南岸防风）", meals: 0, snacks: 0, estCost: 0, places: ["chaoboguan", "queshi", "dahao"] },
+              { id: "D", label: "Plan D · 带朋友逛小公园 / 晴天南澳岛", meals: 0, snacks: 0, estCost: 0, places: ["xiaogongyuan", "nanao"] }
             ]
+          },
+          {
+            time: "12:30",
+            title: "午饭（4选1 · 按路线任配，火锅/换口味都有）",
+            badge: "1顿午饭",
+            planKey: "d2_lunch",
+            plans: [
+              { id: "A", label: "Plan A · 金鸿牛肉火锅：天天鲜 / 丰记 / 伟记", meals: 1, snacks: 0, estCost: 88, places: ["tiantianxian", "fengji", "weiji"] },
+              { id: "B", label: "Plan B · 市区牛肉火锅：贵宾牛 / 福合埕", meals: 1, snacks: 0, estCost: 98, places: ["guibin", "fuhecheng"] },
+              { id: "C", label: "Plan C · 换口味：围炉夜话卤水锅 / 春梅里卤鹅", meals: 1, snacks: 0, estCost: 105, places: ["weilu", "chunmeili"] },
+              { id: "D", label: "Plan D · 轻吃留胃：家常牛肉+冬瓜茶 / 雄记", meals: 1, snacks: 1, estCost: 42, places: ["jiachang", "qingqing", "xiongji"] }
+            ]
+          },
+          {
+            time: "15:00",
+            title: "下午顺路小吃（4人分食爽吃 · 含D1匀过来 & 两天二刷）",
+            badge: "4人挑4–5样分着吃，朋友全尝到",
+            meals: 0, snacks: 4, estCost: 50,
+            places: ["leishi", "leguo", "jidelai", "futai", "fansha", "bazhen", "taojia", "laomagong", "shierzcaomei", "tiantianlai"]
           },
           {
             time: "18:00",
@@ -1224,7 +1276,7 @@
     };
 
     const AUDIT_IDS = [
-      "xinghua", "guibin", "tiantianxian", "luji",
+      "xinghua", "guibin", "tiantianxian", "fengji", "weiji", "luji",
       "jiachang", "xiongji", "zhongji", "guiyuan", "rongji", "fuhecheng", "awen", "haiji", "chaohaoji", "weilu",
       "abiao", "xiaowu", "meiyuan", "sanjiemei", "luoji", "fuji", "laohong",
       "shierzcaomei", "qingqing", "huji", "chaocha", "cafeonwarm",
