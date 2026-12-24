@@ -674,7 +674,8 @@
           <li><strong>雷氏饼食</strong>：10:00–13:00、15:00–18:00（午休 + 18点关）。</li>
           <li><strong>老牌福记豆浆</strong>：菊园店 21:00–10:00 / 椰园店 10:00–20:30。</li>
           <li><strong>十二中草莓冰</strong>：11:30 才开门，12月正值草莓季下午去刚好。</li>
-          <li><strong>线上取号</strong>：周五 10:00 落地看杏花吴记；吃围炉夜话当天 16:30 提前取号。</li>
+          <li><strong>恬恬来芋头饼</strong>：菜市场现炸小店、卖完即收摊；建议周五 17:45 下轮渡顺路先冲，去前先打 13715966657 确认。</li>
+          <li><strong>线上取号</strong>：周五 10:00 落地看杏花吴记（直奔小公园最顺路）；吃围炉夜话当天 16:30 提前取号。</li>
           <li><strong>周日返程死线</strong>：在汕头吃午饭最晚 14:15 发车；去揭阳吃卢记牛肉须 11:00 汕头出发 → 14:15–14:30 赴机场（距机场约20km，以高德实时路况留足余量）。</li>
         </ul>
       </div>
@@ -736,10 +737,10 @@
       },
       guibin: {
         id: "guibin", name: "贵宾牛·潮汕牛肉火锅(珠池总店)", amapKey: "贵宾牛潮汕牛肉火锅 珠池总店", dpKey: "贵宾牛潮汕牛肉火锅",
-        cat: "牛肉火锅", status: "rec", badge: "rec", badgeText: "首选",
+        cat: "牛肉火锅", status: "rec", badge: "rec", badgeText: "Day2备选",
         score: "参考 4.7", price: "人均 ¥95–102", avgCost: 98,
         address: "龙湖区珠池路华兴园2幢9号", hours: "09:00–次日01:30",
-        desc: "距酒店10分钟车程，少排队好停车，当日现宰部位全。"
+        desc: "距酒店10分钟车程，少排队好停车，当日现宰部位全，适合周六4人二刷或潮博馆线午饭。"
       },
       jiachang: {
         id: "jiachang", name: "家常牛肉(丹霞西街店)", amapKey: "家常牛肉 丹霞西街店", dpKey: "家常牛肉 丹霞",
@@ -1051,8 +1052,9 @@
         id: "tiantianlai", name: "恬恬来芋头饼", amapKey: "恬恬来芋头饼 金新路71号", dpKey: "恬恬来芋头饼",
         cat: "小吃", status: "rec", local: true, badge: "rec", badgeText: "菜市场宝藏", tel: "13715966657",
         score: "点开查分", price: "约 ¥3–5/个", avgCost: 8,
-        address: "金平区金新路71号106房（平西社区卫生站东北/金新市场旁）", hours: "白天至下午放学时段",
-        desc: "现炸外酥里绵的纯芋泥/咸蛋黄芋头饼，居民区菜市场口碑小店，距龙眼南路步行约8分钟。"
+        address: "金平区金新路71号106房（平西社区卫生站东北/金新市场旁）", hours: "白天至傍晚（卖完收摊）", hoursAlert: true,
+        desc: "现炸外酥里绵的纯芋泥/咸蛋黄芋头饼，就在广场轮渡回龙眼南路中途，距龙眼步行约8分钟。",
+        warn: "防跑空：建议 Day 1 17:45 下轮渡先顺路买（晚间易售罄），去前先致电 13715966657 确认！"
       },
       // Sightseeing
       xiaogongyuan: {
@@ -1109,13 +1111,10 @@
           },
           {
             time: "11:30",
-            title: "午饭：潮汕牛肉火锅",
-            badge: "1顿正餐 · 2人点4盘肉+丸子",
-            planKey: "d1_lunch",
-            plans: [
-              { id: "A", label: "Plan A · 杏花吴记（抢到号）", meals: 1, snacks: 0, estCost: 106, places: ["xinghua"] },
-              { id: "B", label: "Plan B · 贵宾牛总店（免久等）", meals: 1, snacks: 0, estCost: 98, places: ["guibin"] }
-            ]
+            title: "午饭：杏花吴记牛肉火锅（直奔小公园最顺路）",
+            badge: "1顿正餐 · 吃完打车8分钟到小公园",
+            meals: 1, snacks: 0, estCost: 106,
+            places: ["xinghua"]
           },
           {
             time: "13:15",
@@ -1125,7 +1124,14 @@
             places: ["xiaogongyuan", "laomagong", "tangcong", "shierzjiliu", "shierzcaomei", "chaocha", "shanao", "bazhen", "laohong", "xidi"]
           },
           {
-            time: "18:00",
+            time: "17:45",
+            title: "傍晚顺路必冲：恬恬来芋头饼（轮渡 → 龙眼途中）",
+            badge: "防晚间售罄 · 先致电确认",
+            meals: 0, snacks: 1, estCost: 8,
+            places: ["tiantianlai"]
+          },
+          {
+            time: "18:15",
             title: "晚饭三选一",
             badge: "1顿正餐",
             planKey: "d1_dinner",
@@ -1152,18 +1158,18 @@
           {
             time: "08:15",
             title: "早餐：海记外卖 + 汇合吃肠粉/鱼丸/三角粿",
-            badge: "1顿早餐（按喜好选）",
+            badge: "1顿早餐（若D1没吃上恬恬来可补）",
             meals: 1, snacks: 1, estCost: 45,
             places: ["haiji", "pinfuji", "abiao", "meiyuan", "rongji", "xiaowu", "tiantianlai"]
           },
           {
             time: "10:15",
-            title: "白天看海/室内 + 午饭 + 下午小吃",
-            badge: "1顿午饭",
+            title: "白天看海/室内 + 牛肉火锅午饭 + 下午小吃",
+            badge: "1顿牛肉火锅（全方案标配）",
             planKey: "d2_day",
             plans: [
-              { id: "A", label: "Plan A · 妈屿岛 + 金鸿公路天天鲜 + 东海岸", meals: 1, snacks: 1, estCost: 102, places: ["mayudao", "tiantianxian", "leishi", "tiantianlai", "donghaian"] },
-              { id: "B", label: "Plan B · 潮博馆 + 家常/福合埕 + 乐果甜心", meals: 1, snacks: 2, estCost: 65, places: ["chaoboguan", "jiachang", "fuhecheng", "leishi", "tiantianlai", "leguo"] },
+              { id: "A", label: "Plan A · 妈屿岛 + 金鸿公路天天鲜 + 东海岸", meals: 1, snacks: 1, estCost: 102, places: ["mayudao", "tiantianxian", "leishi", "donghaian"] },
+              { id: "B", label: "Plan B · 潮博馆 + 贵宾牛总店 + 雷氏/乐果", meals: 1, snacks: 2, estCost: 131, places: ["chaoboguan", "guibin", "leishi", "leguo"] },
               { id: "C", label: "Plan C · 放晴自驾南澳岛 + 金鸿公路天天鲜", meals: 1, snacks: 0, estCost: 90, places: ["nanao", "tiantianxian"] }
             ]
           },
@@ -1175,7 +1181,7 @@
             plans: [
               { id: "A", label: "Plan A · 围炉夜话卤水锅 + 冬瓜茶", meals: 1, snacks: 1, estCost: 134, places: ["weilu", "qingqing"] },
               { id: "B", label: "Plan B · 桂园白粥（本地海鲜生腌夜宵）", meals: 1, snacks: 0, estCost: 95, places: ["guiyuan"] },
-              { id: "C", label: "Plan C · 忠记炸饺 / 春梅里卤鹅 + 夜游小公园", meals: 1, snacks: 0, estCost: 60, places: ["zhongji", "chunmeili", "xiaogongyuan"] }
+              { id: "C", label: "Plan C · 贵宾牛总店（晚间火锅备选）/ 春梅里+忠记", meals: 1, snacks: 0, estCost: 98, places: ["guibin", "chunmeili", "zhongji"] }
             ]
           }
         ]
