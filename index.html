@@ -613,7 +613,7 @@
       <button class="tab-btn active" data-tab="day1">Day 1 周五</button>
       <button class="tab-btn" data-tab="day2">Day 2 周六</button>
       <button class="tab-btn" data-tab="day3">Day 3 周日</button>
-      <button class="tab-btn" data-tab="audit">31店评分人均</button>
+      <button class="tab-btn" data-tab="audit">42店评分人均</button>
       <button class="tab-btn" data-tab="tips">必记红线</button>
     </div>
   </nav>
@@ -623,12 +623,13 @@
     <section class="panel" id="panel-day2"></section>
     <section class="panel" id="panel-day3"></section>
 
-    <!-- 31 SPOTS AUDIT -->
+    <!-- 42 SPOTS AUDIT -->
     <section class="panel" id="panel-audit">
       <div class="filter-bar">
         <input type="search" id="auditSearch" class="search-input" placeholder="搜店名、品类或关键词…" />
         <div class="chip-row" id="statusChips">
-          <button class="chip active" data-status="all">全部 31</button>
+          <button class="chip active" data-status="all">全部 42</button>
+          <button class="chip" data-status="local">本地人推</button>
           <button class="chip" data-status="rec">推荐</button>
           <button class="chip" data-status="warn">注意时段/排队</button>
           <button class="chip" data-status="avoid">慎选/避雷</button>
@@ -655,16 +656,17 @@
           <li><strong>海记猪血汤</strong>：06:30–13:30 仅上午，周六/日早点外卖最稳。</li>
           <li><strong>雷氏饼食</strong>：10:00–13:00、15:00–18:00（午休 + 18点关）。</li>
           <li><strong>老牌福记豆浆</strong>：菊园店 21:00–10:00 / 椰园店 10:00–20:30。</li>
+          <li><strong>十二中草莓冰</strong>：11:30 才开门，12月正值草莓季下午去刚好。</li>
           <li><strong>线上取号</strong>：周五 10:00 落地看杏花吴记；吃围炉夜话当天 16:30 提前取号。</li>
-          <li><strong>周日返程死线</strong>：14:15 从市区出发去揭阳机场（17:00 起飞）。</li>
+          <li><strong>周日返程死线</strong>：在汕头吃午饭最晚 14:15 发车；去揭阳吃卢记牛肉须 11:00 汕头出发 → 14:15–14:30 赴机场（距机场约20km，以高德实时路况留足余量）。</li>
         </ul>
       </div>
       <div class="cheat-card">
         <h3>核心避坑 &amp; 停车</h3>
         <ul class="cheat-list">
           <li><strong>橄榄美式禁忌</strong>：Cafe on warm 前后 2 小时勿吃牛肉。</li>
-          <li><strong>重点避雷</strong>：纪德来避咸蛋黄/芋泥/黑芝麻冰；福记避包子/雪糕；阿群水果先问价；傻脑鱼露巨咸少蘸。</li>
-          <li><strong>停车</strong>：龙湖宾馆免费停；逛龙眼南路/小公园别开车，去妈屿岛/潮博馆/贵宾牛/龙北市场再开车。</li>
+          <li><strong>重点避雷</strong>：纪德来避咸蛋黄/芋泥/黑芝麻冰（排队久可换乐果甜心）；福记避包子/雪糕；桂园白粥/阿群水果先问价；糖葱薄饼超5元别买；傻脑鱼露巨咸少蘸。</li>
+          <li><strong>停车</strong>：龙湖宾馆免费停；逛龙眼南路/小公园别开车，去妈屿岛/潮博馆/金鸿公路/贵宾牛/龙北市场再开车。</li>
           <li><strong>机场打车</strong>：4号门外认准粤D汕头出租车打表（100–130元）。</li>
         </ul>
       </div>
@@ -918,11 +920,11 @@
       },
       chunmeili: {
         id: "chunmeili", name: "春梅里卤鹅馆(中山路店)", amapKey: "春梅里卤鹅馆 中山路 黄岗路3号", dpKey: "春梅里卤鹅馆",
-        cat: "小吃", status: "avoid", badge: "avoid", badgeText: "溢价争议",
+        cat: "小吃", status: "warn", local: true, badge: "warn", badgeText: "本地推·控分量",
         score: "参考 4.3", price: "人均 ¥85–93", avgCost: 88,
         address: "金平区黄岗路3号", hours: "08:30–20:30",
-        desc: "名气老店，但溢价偏高且易点多。",
-        warn: "建议：改吃龙眼路「陶家功夫卤鹅」。"
+        desc: "老字号卤鹅拼盘+卤汁饭超级下饭。",
+        warn: "注意：单价偏高，点小份拼盘即可，别被劝点半只鹅。"
       },
       nanxing: {
         id: "nanxing", name: "龙北南兴丸店(替永兴源)", amapKey: "龙北南兴丸店 玫瑰园龙北市场", dpKey: "龙北南兴丸店",
@@ -938,6 +940,88 @@
         address: "金平区华坞路4号", hours: "10:00–20:30",
         desc: "10–15元小份外酥蚝肥，必须堂食趁热吃。",
         warn: "注意：桌上鱼露巨咸少蘸！"
+      },
+      // Local Gems & Jieyang Airport Route Additions
+      tiantianxian: {
+        id: "tiantianxian", name: "天天鲜牛肉火锅(金鸿公路新溪店)", amapKey: "天天鲜牛肉 新溪店 金鸿公路", dpKey: "天天鲜牛肉 金鸿公路",
+        cat: "牛肉火锅", status: "rec", local: true, badge: "rec", badgeText: "本地推·免排队",
+        score: "参考 4.0", price: "人均 ¥88–95", avgCost: 90,
+        address: "龙湖区金鸿公路下十合路段", hours: "09:00–21:00",
+        desc: "金鸿公路牛肉带（同路段伟记/丰记皆稳），中午免排队好停车，自驾东海岸/南澳必经。"
+      },
+      abiao: {
+        id: "abiao", name: "三中阿标肠粉(菊园/外马路店)", amapKey: "三中阿标肠粉 菊园店 长平路", dpKey: "三中阿标肠粉",
+        cat: "早餐", status: "rec", local: true, badge: "rec", badgeText: "本地推",
+        score: "点开查分", price: "人均 ¥12–24", avgCost: 16,
+        address: "长平路×龙眼南路(梅园旁) / 外马路118号", hours: "白天至宵夜",
+        desc: "皮薄肉嫩，招牌牛肉虾蛋肠粉；不吃香菜喝炖汤记得提前说。"
+      },
+      guiyuan: {
+        id: "guiyuan", name: "桂园白粥·潮汕老味道", amapKey: "桂园白粥 长平路桂园28幢", dpKey: "桂园白粥",
+        cat: "正餐", status: "rec", local: true, badge: "warn", badgeText: "本地宵夜·先问价",
+        score: "参考 4.3", price: "人均 ¥80–106", avgCost: 95,
+        address: "长平路桂园28幢103（距酒店1.5km）", hours: "11:00–次日04:00",
+        desc: "老牌宵夜粥档，海鲜、生腌、卤鹅配白粥，4人聚餐很过瘾。",
+        warn: "避雷：明档无标价，点海鲜/生腌前务必先问价。"
+      },
+      rongji: {
+        id: "rongji", name: "荣记鱼丸(衡山店/珠江路店)", amapKey: "荣记鱼丸 衡山路12号", dpKey: "荣记鱼丸",
+        cat: "正餐", status: "rec", local: true, badge: "rec", badgeText: "本地老字号",
+        score: "参考 4.7", price: "人均 ¥14–21", avgCost: 16,
+        address: "龙湖区衡山路12号（近酒店）/ 珠江路", hours: "早午至宵夜",
+        desc: "老牌鱼丸制品粿条汤，墨鱼丸/鱼册/鱼饺爽弹鲜美。"
+      },
+      fuhecheng: {
+        id: "fuhecheng", name: "福合埕牛肉丸(福平总店/长平店)", amapKey: "福合埕牛肉丸 福平路", dpKey: "福合埕牛肉丸",
+        cat: "正餐", status: "rec", local: true, badge: "rec", badgeText: "老牌粿条汤",
+        score: "参考 4.6", price: "粿条¥25 / 火锅¥80", avgCost: 28,
+        address: "福平路87-93号(小公园) / 长平国新店", hours: "10:30–次日01:00",
+        desc: "一楼吃牛肉牛丸粿条汤、二楼涮火锅，牛丸爆汁弹牙。"
+      },
+      bazhen: {
+        id: "bazhen", name: "八珍童子鸡(华坞路店/珠合)", amapKey: "八珍宫庭童子鸡 华坞路7号", dpKey: "八珍童子鸡",
+        cat: "小吃", status: "rec", local: true, badge: "rec", badgeText: "本地推·华坞顺路",
+        score: "参考 3.9", price: "人均 ¥15–30", avgCost: 20,
+        address: "金平区华坞路7号（傻脑蚝烙隔壁！）", hours: "下午至晚间",
+        desc: "潮汕人的KFC！现炸鸡翅/童子鸡+热狗肠（偏淀粉童年味），龙眼南路也有店。"
+      },
+      tangcong: {
+        id: "tangcong", name: "糖葱薄饼(小公园/龙眼南路)", amapKey: "祖传糖葱薄饼 龙眼南路56号", dpKey: "糖葱薄饼",
+        cat: "小吃", status: "rec", local: true, badge: "rec", badgeText: "5元/个封顶",
+        score: "参考 3.9", price: "¥5 / 个", avgCost: 5,
+        address: "小公园升平路 / 龙眼南路椰园3栋", hours: "白天至晚间",
+        desc: "薄饼卷脆糖葱+芝麻花生香菜，不吃香菜提前说。",
+        warn: "防宰：超过 5 元/个直接不买！"
+      },
+      shierzjiliu: {
+        id: "shierzjiliu", name: "十二中鸡柳", amapKey: "十二中无骨香鸡柳 跃进里7号", dpKey: "十二中鸡柳",
+        cat: "小吃", status: "rec", local: true, badge: "rec", badgeText: "本地推·小公园旁",
+        score: "点开查分", price: "人均 ¥8–10", avgCost: 10,
+        address: "金平区跃进里7号（十二中草莓冰隔壁）", hours: "10:00–22:00",
+        desc: "汕头特色无骨香鸡柳，现炸非常嫩，和小公园步行5分钟。"
+      },
+      shierzcaomei: {
+        id: "shierzcaomei", name: "十二中草莓冰·红豆沙冰屋", amapKey: "十二中草莓冰 跃进里", dpKey: "十二中草莓冰",
+        cat: "饮品", status: "rec", local: true, badge: "rec", badgeText: "12月正值草莓季",
+        score: "参考 4.8", price: "人均 ¥14", avgCost: 14,
+        address: "金平区跃进里7-9号（鸡柳隔壁）", hours: "11:30–23:00", hoursAlert: true,
+        desc: "学生价鲜榨草莓冰+果肉，12月正好应季。",
+        warn: "注意：11:30才开门，热门时段需排队。"
+      },
+      leguo: {
+        id: "leguo", name: "乐果甜心·潮汕冰室(丹阳总店)", amapKey: "乐果甜心 丹阳庄东区57幢", dpKey: "乐果甜心",
+        cat: "小吃", status: "rec", local: true, badge: "rec", badgeText: "本地推·纪德来平替",
+        score: "高德状元 / 4.8", price: "人均 ¥21", avgCost: 21,
+        address: "龙湖区丹阳庄东区57幢（距酒店1.5km）", hours: "13:30–22:30",
+        desc: "本地老牌冰室，招牌经典椰子冰/椰奶雪花冰，口碑稳少踩雷。"
+      },
+      luji: {
+        id: "luji", name: "卢记牛肉店(新翠苑店)", amapKey: "卢记牛肉店 新翠苑店", dpKey: "卢记牛肉店 新翠苑", city: "揭阳市",
+        cat: "牛肉火锅", status: "rec", local: true, badge: "rec", badgeText: "2026必吃榜·揭阳", tel: "13682782033",
+        score: "2026必吃榜", price: "人均 ¥112–150", avgCost: 120,
+        address: "揭阳榕城区新河村新翠苑C幢13号（妇幼保健院对面）", hours: "午市至晚间（建议先致电确认）",
+        desc: "揭阳必吃榜牛肉火锅，可点双拼肉（雪花/五花趾/胸口油）+湿炒粿+卤牛尾。",
+        warn: "卡点：在机场西侧约20km，须 11:00 汕头出发 → 14:15–14:30 去机场（以实时路况为准）！"
       },
       // Sightseeing
       xiaogongyuan: {
@@ -1004,10 +1088,10 @@
           },
           {
             time: "13:15",
-            title: "小公园骑楼 + 老城小吃 + 1元轮渡日落",
-            badge: "4样小吃分食",
-            meals: 0, snacks: 4, estCost: 50,
-            places: ["xiaogongyuan", "laomagong", "chaocha", "shanao", "laohong", "xidi"]
+            title: "小公园骑楼 + 十二中/华坞顺路小吃 + 1元轮渡日落",
+            badge: "按胃口挑4–5样分食",
+            meals: 0, snacks: 5, estCost: 60,
+            places: ["xiaogongyuan", "laomagong", "tangcong", "shierzjiliu", "shierzcaomei", "chaocha", "shanao", "bazhen", "laohong", "xidi"]
           },
           {
             time: "18:00",
@@ -1022,10 +1106,10 @@
           },
           {
             time: "20:15",
-            title: "纪德来 + 龙眼南路夜宵（按胃口挑2–3样）",
-            badge: "甜品/夜宵 2–3样",
+            title: "甜品冰室（纪德来/乐果二选一）+ 龙眼南路夜宵",
+            badge: "按胃口挑2–3样",
             meals: 0, snacks: 3, estCost: 55,
-            places: ["jidelai", "taojia", "fansha", "aqun", "fuji", "louxia"]
+            places: ["leguo", "jidelai", "taojia", "fansha", "aqun", "fuji", "louxia"]
           }
         ]
       },
@@ -1036,10 +1120,10 @@
         slots: [
           {
             time: "08:15",
-            title: "早餐：海记外卖 + 汇合吃三角粿/肠粉",
-            badge: "1顿早餐（肠粉二选一）",
+            title: "早餐：海记外卖 + 汇合吃肠粉/鱼丸/三角粿",
+            badge: "1顿早餐（按喜好选）",
             meals: 1, snacks: 1, estCost: 45,
-            places: ["haiji", "pinfuji", "meiyuan", "xiaowu"]
+            places: ["haiji", "pinfuji", "abiao", "meiyuan", "rongji", "xiaowu"]
           },
           {
             time: "10:15",
@@ -1047,9 +1131,9 @@
             badge: "1顿午饭",
             planKey: "d2_day",
             plans: [
-              { id: "A", label: "Plan A · 妈屿岛 + 雄记 + 雷氏 + 东海岸", meals: 1, snacks: 1, estCost: 37, places: ["mayudao", "xiongji", "leishi", "donghaian"] },
-              { id: "B", label: "Plan B · 潮博馆 + 家常牛肉 + 雷氏/纪德来", meals: 1, snacks: 2, estCost: 66, places: ["chaoboguan", "jiachang", "leishi", "jidelai"] },
-              { id: "C", label: "Plan C · 放晴自驾南澳岛（岛上简餐）", meals: 1, snacks: 0, estCost: 60, places: ["nanao"] }
+              { id: "A", label: "Plan A · 妈屿岛 + 金鸿公路天天鲜 + 东海岸", meals: 1, snacks: 1, estCost: 102, places: ["mayudao", "tiantianxian", "leishi", "donghaian"] },
+              { id: "B", label: "Plan B · 潮博馆 + 家常/福合埕 + 乐果甜心", meals: 1, snacks: 2, estCost: 65, places: ["chaoboguan", "jiachang", "fuhecheng", "leishi", "leguo"] },
+              { id: "C", label: "Plan C · 放晴自驾南澳岛 + 金鸿公路天天鲜", meals: 1, snacks: 0, estCost: 90, places: ["nanao", "tiantianxian"] }
             ]
           },
           {
@@ -1059,8 +1143,8 @@
             planKey: "d2_dinner",
             plans: [
               { id: "A", label: "Plan A · 围炉夜话卤水锅 + 冬瓜茶", meals: 1, snacks: 1, estCost: 134, places: ["weilu", "qingqing"] },
-              { id: "B", label: "Plan B · 忠记牛肉 + 小公园夜游", meals: 1, snacks: 0, estCost: 28, places: ["zhongji", "xiaogongyuan"] },
-              { id: "C", label: "Plan C · 贵宾牛二刷 / 陶家卤鹅", meals: 1, snacks: 1, estCost: 120, places: ["guibin", "taojia"] }
+              { id: "B", label: "Plan B · 桂园白粥（本地海鲜生腌夜宵）", meals: 1, snacks: 0, estCost: 95, places: ["guiyuan"] },
+              { id: "C", label: "Plan C · 忠记炸饺 / 春梅里卤鹅 + 夜游小公园", meals: 1, snacks: 0, estCost: 60, places: ["zhongji", "chunmeili", "xiaogongyuan"] }
             ]
           }
         ]
@@ -1076,25 +1160,25 @@
             badge: "1顿轻早",
             planKey: "d3_am",
             plans: [
-              { id: "A", label: "Plan A · 龙北丸店试吃邮寄 + 雷氏/三角粿", meals: 1, snacks: 2, estCost: 60, places: ["nanxing", "leishi", "pinfuji", "cafeonwarm"] },
-              { id: "B", label: "Plan B · 三姐妹肠粉 + 晴天补拍小公园", meals: 1, snacks: 1, estCost: 44, places: ["sanjiemei", "xiaogongyuan", "nanxing"] }
+              { id: "A", label: "Plan A · 荣记鱼丸 + 龙北丸店邮寄 + 雷氏", meals: 1, snacks: 2, estCost: 62, places: ["rongji", "nanxing", "leishi", "pinfuji", "cafeonwarm"] },
+              { id: "B", label: "Plan B · 三姐妹/福合埕 + 晴天补拍小公园", meals: 1, snacks: 1, estCost: 55, places: ["sanjiemei", "fuhecheng", "xiaogongyuan", "nanxing"] }
             ]
           },
           {
-            time: "11:30",
-            title: "告别午饭（13:50前结束）",
+            time: "11:00",
+            title: "告别午饭（含赴机场吃揭阳卢记）",
             badge: "1顿午饭",
             planKey: "d3_lunch",
             plans: [
-              { id: "A", label: "Plan A · 家常牛肉 + 雄记双连吃 + 冬瓜茶", meals: 1, snacks: 1, estCost: 65, places: ["jiachang", "qingqing", "xiongji"] },
-              { id: "B", label: "Plan B · 补吃贵宾牛 / 围炉夜话", meals: 1, snacks: 0, estCost: 110, places: ["guibin", "weilu"] },
-              { id: "C", label: "Plan C · 阿文食店 + 福记豆浆/陶家打包", meals: 1, snacks: 2, estCost: 65, places: ["awen", "fuji", "taojia"] }
+              { id: "A", label: "Plan A · 赴机场吃揭阳卢记牛肉(11:00出发)", meals: 1, snacks: 0, estCost: 120, places: ["luji"] },
+              { id: "B", label: "Plan B · 市区收官：家常牛肉 + 雄记炒粿", meals: 1, snacks: 1, estCost: 65, places: ["jiachang", "qingqing", "xiongji"] },
+              { id: "C", label: "Plan C · 酒店圈轻食：福合埕 / 荣记 + 陶家", meals: 1, snacks: 1, estCost: 55, places: ["fuhecheng", "rongji", "taojia"] }
             ]
           },
           {
             time: "14:15",
             title: "准点出发 → 揭阳机场（17:00起飞）",
-            badge: "50–60分钟车程",
+            badge: "最晚14:15–14:30发车",
             meals: 0, snacks: 0, estCost: 0,
             places: ["airport"]
           }
@@ -1103,11 +1187,11 @@
     };
 
     const AUDIT_IDS = [
-      "xinghua", "guibin",
-      "jiachang", "xiongji", "zhongji", "awen", "haiji", "chaohaoji", "weilu",
-      "xiaowu", "meiyuan", "sanjiemei", "luoji", "fuji", "laohong",
-      "qingqing", "huji", "chaocha", "cafeonwarm",
-      "louxia", "kajma", "pinfuji", "jidelai", "leishi", "laomagong", "aqun", "taojia", "fansha", "chunmeili", "nanxing", "shanao"
+      "xinghua", "guibin", "tiantianxian", "luji",
+      "jiachang", "xiongji", "zhongji", "guiyuan", "rongji", "fuhecheng", "awen", "haiji", "chaohaoji", "weilu",
+      "abiao", "xiaowu", "meiyuan", "sanjiemei", "luoji", "fuji", "laohong",
+      "shierzcaomei", "qingqing", "huji", "chaocha", "cafeonwarm",
+      "leguo", "bazhen", "tangcong", "shierzjiliu", "louxia", "kajma", "pinfuji", "jidelai", "leishi", "laomagong", "aqun", "taojia", "fansha", "chunmeili", "nanxing", "shanao"
     ];
 
     const STORAGE_CHECK = "st_trip_checked_v1";
@@ -1282,7 +1366,11 @@
       const q = auditQuery.trim().toLowerCase();
       const filtered = AUDIT_IDS.filter((id) => {
         const p = PLACES[id];
-        if (auditStatus !== "all" && p.status !== auditStatus) return false;
+        if (auditStatus === "local") {
+          if (!p.local) return false;
+        } else if (auditStatus !== "all" && p.status !== auditStatus) {
+          return false;
+        }
         if (auditCat !== "all" && p.cat !== auditCat) return false;
         if (q) {
           const hay = `${p.name} ${p.cat} ${p.address} ${p.desc} ${p.warn || ""} ${p.score || ""} ${p.price || ""}`.toLowerCase();
